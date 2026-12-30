@@ -3,53 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HookCraft Studio — 60fps 全行业爆款孵化工作台</title>
+    <title>HookCraft Studio Pro — 全行业爆款孵化与一键出稿工作台</title>
     <meta
       name="description"
-      content="灵感源自 60fps.design 微交互美学的全行业产品定义与 20 条心理学爆款孵化工作台。"
+      content="16 大行业范例 × 10 大平台规范 × 20 条心理学钩子法则：支持一键直出平台文案草稿、一键复制 AI 提示词、一键导出完整 .md 交付文档。"
     />
     <style>
       :root {
         --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         --smooth: cubic-bezier(0.22, 1, 0.36, 1);
-        --bg: #09090d;
-        --bg-elev: rgba(22, 23, 31, 0.78);
-        --bg-solid: #15161f;
-        --bg-soft: rgba(255, 255, 255, 0.055);
-        --ink-1: #fafafa;
-        --ink-2: #b4b6c4;
-        --ink-3: #76798c;
-        --border: rgba(255, 255, 255, 0.09);
-        --border-hi: rgba(255, 255, 255, 0.2);
+        --bg: #08090d;
+        --bg-elev: rgba(20, 21, 29, 0.82);
+        --bg-solid: #14151e;
+        --bg-soft: rgba(255, 255, 255, 0.048);
+        --bg-soft-hi: rgba(255, 255, 255, 0.085);
+        --ink-1: #f8f9fb;
+        --ink-2: #aeb2c2;
+        --ink-3: #6f7386;
+        --border: rgba(255, 255, 255, 0.085);
+        --border-hi: rgba(255, 255, 255, 0.18);
         --accent: #ff4d5a;
-        --accent-glow: rgba(255, 77, 90, 0.28);
+        --accent-2: #ff7b54;
+        --accent-glow: rgba(255, 77, 90, 0.24);
         --blue: #4f8cff;
-        --blue-glow: rgba(79, 140, 255, 0.26);
+        --blue-glow: rgba(79, 140, 255, 0.22);
         --teal: #14d9b5;
-        --teal-glow: rgba(20, 217, 181, 0.24);
+        --teal-glow: rgba(20, 217, 181, 0.2);
         --gold: #fbbf24;
-        --spot-color: rgba(255, 255, 255, 0.12);
-        --shadow-xl: 0 28px 70px rgba(0, 0, 0, 0.55);
+        --spot-color: rgba(255, 255, 255, 0.11);
+        --shadow-xl: 0 28px 72px rgba(0, 0, 0, 0.52);
       }
 
       [data-theme="light"] {
-        --bg: #f5f4f0;
-        --bg-elev: rgba(255, 255, 255, 0.84);
+        --bg: #f6f5f1;
+        --bg-elev: rgba(255, 255, 255, 0.88);
         --bg-solid: #ffffff;
-        --bg-soft: rgba(24, 24, 27, 0.045);
-        --ink-1: #141417;
-        --ink-2: #4b4d59;
-        --ink-3: #838594;
-        --border: rgba(24, 24, 27, 0.09);
-        --border-hi: rgba(24, 24, 27, 0.2);
+        --bg-soft: rgba(24, 24, 27, 0.04);
+        --bg-soft-hi: rgba(24, 24, 27, 0.075);
+        --ink-1: #141418;
+        --ink-2: #4b4e5c;
+        --ink-3: #838696;
+        --border: rgba(24, 24, 27, 0.085);
+        --border-hi: rgba(24, 24, 27, 0.18);
         --accent: #e53e49;
-        --accent-glow: rgba(229, 62, 73, 0.18);
+        --accent-2: #f97316;
+        --accent-glow: rgba(229, 62, 73, 0.15);
         --blue: #2563eb;
-        --blue-glow: rgba(37, 99, 235, 0.16);
+        --blue-glow: rgba(37, 99, 235, 0.14);
         --teal: #0d9488;
-        --teal-glow: rgba(13, 148, 136, 0.16);
-        --spot-color: rgba(229, 62, 73, 0.09);
-        --shadow-xl: 0 24px 54px rgba(24, 24, 27, 0.09);
+        --teal-glow: rgba(13, 148, 136, 0.14);
+        --spot-color: rgba(229, 62, 73, 0.08);
+        --shadow-xl: 0 22px 52px rgba(24, 24, 27, 0.08);
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,798 +64,342 @@
         color: var(--ink-1);
         min-height: 100vh;
         overflow-x: hidden;
-        padding-bottom: 140px;
+        padding-bottom: 132px;
         transition: background 0.35s var(--smooth), color 0.35s var(--smooth);
         -webkit-font-smoothing: antialiased;
       }
 
-      /* Ambient Animated Mesh Background */
-      .ambient {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        overflow: hidden;
-      }
-
-      .orb {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(110px);
-        opacity: 0.45;
-        animation: drift 18s ease-in-out infinite alternate;
-      }
-
-      .orb-1 { width: 520px; height: 520px; background: var(--accent-glow); top: -180px; left: -120px; }
-      .orb-2 { width: 460px; height: 460px; background: var(--blue-glow); top: 10%; right: -140px; animation-delay: -6s; }
-      .orb-3 { width: 420px; height: 420px; background: var(--teal-glow); bottom: -160px; left: 32%; animation-delay: -11s; }
-
+      /* Ambient Mesh */
+      .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.42; animation: drift 20s ease-in-out infinite alternate; }
+      .orb-1 { width: 520px; height: 520px; background: var(--accent-glow); top: -200px; left: -120px; }
+      .orb-2 { width: 480px; height: 480px; background: var(--blue-glow); top: 8%; right: -150px; animation-delay: -7s; }
+      .orb-3 { width: 420px; height: 420px; background: var(--teal-glow); bottom: -180px; left: 32%; animation-delay: -12s; }
       @keyframes drift {
         0% { transform: translate3d(0, 0, 0) scale(1); }
-        100% { transform: translate3d(40px, 28px, 0) scale(1.12); }
+        100% { transform: translate3d(38px, 26px, 0) scale(1.1); }
       }
 
       .grid-bg {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
         background-size: 28px 28px;
-        mask-image: radial-gradient(circle at 50% 25%, black 20%, transparent 80%);
+        mask-image: radial-gradient(circle at 50% 20%, black 22%, transparent 82%);
       }
 
-      .wrap {
-        position: relative;
-        z-index: 2;
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 24px 22px 0;
-      }
+      .wrap { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 20px 22px 0; }
 
       /* Floating Top Nav */
       .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 12px 18px;
-        border-radius: 999px;
-        background: var(--bg-elev);
-        backdrop-filter: blur(22px) saturate(160%);
-        -webkit-backdrop-filter: blur(22px) saturate(160%);
-        border: 1px solid var(--border);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
-        margin-bottom: 32px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 10px 16px; border-radius: 999px;
+        background: var(--bg-elev); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        margin-bottom: 28px;
       }
 
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 800;
-        font-size: 15px;
-        letter-spacing: -0.01em;
-      }
-
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 15px; letter-spacing: -0.015em; }
       .brand-logo {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--accent), #ff8066);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
+        width: 32px; height: 32px; border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: flex; align-items: center; justify-content: center; font-size: 16px;
         box-shadow: 0 6px 18px var(--accent-glow);
       }
-
-      .brand-tag {
-        font-size: 11px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 999px;
-        background: var(--bg-soft);
-        color: var(--ink-2);
-        border: 1px solid var(--border);
+      .brand-pill {
+        font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+        background: var(--bg-soft-hi); color: var(--ink-2); border: 1px solid var(--border);
       }
 
-      .top-actions {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
+      .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
       .icon-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 13px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        background: var(--bg-soft);
-        color: var(--ink-1);
-        border: 1px solid var(--border);
-        cursor: pointer;
-        text-decoration: none;
-        transition: transform 0.25s var(--spring), background 0.2s, border-color 0.2s;
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+        background: var(--bg-soft); color: var(--ink-1); border: 1px solid var(--border);
+        cursor: pointer; text-decoration: none;
+        transition: transform 0.24s var(--spring), background 0.2s, border-color 0.2s;
       }
-
-      .icon-btn:hover { transform: translateY(-1.5px) scale(1.02); border-color: var(--border-hi); }
+      .icon-btn:hover { transform: translateY(-1.5px); border-color: var(--border-hi); background: var(--bg-soft-hi); }
       .icon-btn:active { transform: scale(0.95); }
 
       /* Hero */
-      .hero {
-        text-align: center;
-        max-width: 920px;
-        margin: 0 auto 30px;
-      }
-
+      .hero { text-align: center; max-width: 920px; margin: 0 auto 26px; }
       .hero-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: var(--ink-2);
-        background: var(--bg-elev);
-        border: 1px solid var(--border);
-        padding: 6px 14px;
-        border-radius: 999px;
-        margin-bottom: 16px;
-        backdrop-filter: blur(12px);
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 12px; font-weight: 700; color: var(--ink-2);
+        background: var(--bg-elev); border: 1px solid var(--border);
+        padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
       }
+      .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); animation: pulse 2s infinite; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.6; } }
 
-      .pulse-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--teal);
-        box-shadow: 0 0 12px var(--teal);
-        animation: pulse 2s infinite;
-      }
+      h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; }
+      .grad-text { background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 48%, var(--blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero-sub { margin-top: 10px; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
 
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.4); opacity: 0.65; }
-      }
-
-      h1 {
-        font-size: clamp(30px, 4.2vw, 48px);
-        font-weight: 900;
-        letter-spacing: -0.03em;
-        line-height: 1.15;
-      }
-
-      .grad-text {
-        background: linear-gradient(120deg, var(--accent) 0%, #ff8a5b 45%, var(--blue) 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .hero-sub {
-        margin-top: 14px;
-        font-size: 16px;
-        color: var(--ink-2);
-        line-height: 1.6;
-      }
-
-      /* Interactive Stepper Stage (Bento Glass Card) */
-      .studio-shell {
-        display: grid;
-        grid-template-columns: 1.18fr 0.82fr;
-        gap: 20px;
-        align-items: start;
-        margin-bottom: 42px;
-      }
-
-      @media (max-width: 980px) {
-        .studio-shell { grid-template-columns: 1fr; }
-      }
+      /* Main Workbench Split */
+      .studio-shell { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; align-items: start; margin-bottom: 42px; }
+      @media (max-width: 1020px) { .studio-shell { grid-template-columns: 1fr; } }
 
       .glass-panel {
-        background: var(--bg-elev);
-        backdrop-filter: blur(26px) saturate(160%);
-        -webkit-backdrop-filter: blur(26px) saturate(160%);
-        border: 1px solid var(--border);
-        border-radius: 28px;
-        padding: 24px;
-        box-shadow: var(--shadow-xl);
+        background: var(--bg-elev); backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
+        border: 1px solid var(--border); border-radius: 26px; padding: 22px; box-shadow: var(--shadow-xl);
       }
 
-      /* Sliding Pill Stepper */
+      /* Spring Sliding Stepper */
       .stepper-track {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        background: var(--bg-soft);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 5px;
-        margin-bottom: 22px;
+        position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+        background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 4px; margin-bottom: 20px;
       }
-
       .stepper-thumb {
-        position: absolute;
-        top: 5px;
-        bottom: 5px;
-        left: 5px;
-        width: calc(25% - 2.5px);
-        background: var(--ink-1);
-        border-radius: 12px;
-        transition: transform 0.42s var(--spring);
-        z-index: 0;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(25% - 2px);
+        background: var(--ink-1); border-radius: 11px; transition: transform 0.4s var(--spring); z-index: 0;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
       }
-
       .step-tab {
-        position: relative;
-        z-index: 1;
-        border: none;
-        background: transparent;
-        color: var(--ink-2);
-        font-size: 13px;
-        font-weight: 800;
-        padding: 10px 6px;
-        cursor: pointer;
-        border-radius: 12px;
-        transition: color 0.25s;
-        white-space: nowrap;
+        position: relative; z-index: 1; border: none; background: transparent; color: var(--ink-2);
+        font-size: 13px; font-weight: 800; padding: 9px 6px; cursor: pointer; border-radius: 11px; transition: color 0.22s;
       }
-
       .step-tab.active { color: var(--bg); }
 
-      /* Step Content Viewport */
-      .step-pane {
-        display: none;
-        animation: paneIn 0.36s var(--spring);
-      }
-
+      .step-pane { display: none; animation: paneIn 0.34s var(--spring); }
       .step-pane.active { display: block; }
+      @keyframes paneIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-      @keyframes paneIn {
-        from { opacity: 0; transform: translateY(12px) scale(0.985); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
+      .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+      .pane-title { font-size: 18px; font-weight: 850; letter-spacing: -0.015em; }
+      .pane-hint { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+
+      /* Mini Search inside Step 1 */
+      .mini-search {
+        width: 100%; padding: 9px 13px; border-radius: 12px; margin-bottom: 12px;
+        border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-1);
+        font-size: 13px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
       }
+      .mini-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--bg-solid); }
 
-      .pane-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 14px;
-      }
-
-      .pane-title { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
-      .pane-hint { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
-
-      /* Tactile Industry Bento Pills */
+      /* Industry Grid */
       .ind-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        max-height: 336px;
-        overflow-y: auto;
-        padding-right: 4px;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+        max-height: 316px; overflow-y: auto; padding-right: 4px;
       }
-
       .ind-grid::-webkit-scrollbar { width: 5px; }
       .ind-grid::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 999px; }
-
-      @media (max-width: 560px) {
-        .ind-grid { grid-template-columns: 1fr; }
-      }
+      @media (max-width: 560px) { .ind-grid { grid-template-columns: 1fr; } }
 
       .ind-card {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px 16px;
-        border-radius: 18px;
-        background: var(--bg-soft);
-        border: 1.5px solid var(--border);
-        cursor: pointer;
-        text-align: left;
-        color: var(--ink-1);
-        transition: transform 0.28s var(--spring), border-color 0.2s, background 0.2s, box-shadow 0.25s;
+        display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-radius: 16px;
+        background: var(--bg-soft); border: 1.5px solid var(--border); cursor: pointer; text-align: left; color: var(--ink-1);
+        transition: transform 0.25s var(--spring), border-color 0.2s, background 0.2s, box-shadow 0.22s;
       }
-
-      .ind-card:hover { transform: translateY(-2px); border-color: var(--border-hi); }
+      .ind-card:hover { transform: translateY(-1.5px); border-color: var(--border-hi); }
       .ind-card:active { transform: scale(0.96); }
-
-      .ind-card.active {
-        border-color: var(--accent);
-        background: var(--accent-glow);
-        box-shadow: 0 10px 26px var(--accent-glow);
-      }
+      .ind-card.active { border-color: var(--accent); background: var(--accent-glow); box-shadow: 0 8px 22px var(--accent-glow); }
 
       .ind-ico {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: var(--bg-solid);
-        border: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        flex-shrink: 0;
+        width: 36px; height: 36px; border-radius: 11px; background: var(--bg-solid); border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
       }
-
-      .ind-name { font-size: 14.5px; font-weight: 800; }
-      .ind-meta { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+      .ind-name { font-size: 13.8px; font-weight: 800; }
+      .ind-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 1px; }
 
       /* Inputs */
-      .field-stack { display: flex; flex-direction: column; gap: 13px; }
-      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .field-stack { display: flex; flex-direction: column; gap: 12px; }
+      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
       @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
-
-      .field label {
-        display: block;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: var(--ink-2);
-        margin-bottom: 6px;
-      }
-
+      .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
       .field input, .field textarea {
-        width: 100%;
-        padding: 12px 14px;
-        border-radius: 14px;
-        border: 1.5px solid var(--border);
-        background: var(--bg-soft);
-        color: var(--ink-1);
-        font-size: 14px;
-        font-family: inherit;
-        outline: none;
+        width: 100%; padding: 11px 13px; border-radius: 13px; border: 1.5px solid var(--border);
+        background: var(--bg-soft); color: var(--ink-1); font-size: 13.5px; font-family: inherit; outline: none;
         transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
       }
+      .field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--bg-solid); }
+      .field textarea { min-height: 74px; resize: vertical; }
 
-      .field input:focus, .field textarea:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 4px var(--accent-glow);
-        background: var(--bg-solid);
+      /* 10 Platform Bento Grid */
+      .plat-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
+        max-height: 235px; overflow-y: auto; padding-right: 4px;
       }
+      .plat-grid::-webkit-scrollbar { width: 5px; }
+      .plat-grid::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 999px; }
+      @media (max-width: 560px) { .plat-grid { grid-template-columns: 1fr; } }
 
-      .field textarea { min-height: 76px; resize: vertical; }
+      .plat-card {
+        display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 14px;
+        background: var(--bg-soft); border: 1.5px solid var(--border); cursor: pointer; text-align: left; color: var(--ink-1);
+        transition: transform 0.22s var(--spring), all 0.18s;
+      }
+      .plat-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+      .plat-card:active { transform: scale(0.96); }
+      .plat-card.active { background: var(--blue-glow); border-color: var(--blue); box-shadow: 0 6px 18px var(--blue-glow); }
+      .plat-top { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 800; }
+      .plat-tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--bg-soft-hi); color: var(--ink-2); }
+      .plat-card.active .plat-tag { background: var(--blue); color: #fff; }
+      .plat-sub { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; }
 
-      /* Platform & Goal Chips */
-      .chip-group { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
-
+      /* Goal & Tone Chips */
+      .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
       .tactile-chip {
-        padding: 10px 15px;
-        border-radius: 14px;
-        font-size: 13.5px;
-        font-weight: 700;
-        background: var(--bg-soft);
-        border: 1.5px solid var(--border);
-        color: var(--ink-2);
-        cursor: pointer;
-        transition: transform 0.25s var(--spring), all 0.2s;
+        padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 700;
+        background: var(--bg-soft); border: 1.5px solid var(--border); color: var(--ink-2); cursor: pointer;
+        transition: transform 0.22s var(--spring), all 0.18s;
       }
-
-      .tactile-chip:hover { color: var(--ink-1); border-color: var(--border-hi); transform: translateY(-1.5px); }
+      .tactile-chip:hover { color: var(--ink-1); border-color: var(--border-hi); transform: translateY(-1px); }
       .tactile-chip:active { transform: scale(0.94); }
+      .tactile-chip.goal.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+      .tactile-chip.tone.active { background: var(--teal); border-color: var(--teal); color: #06251f; box-shadow: 0 6px 18px var(--teal-glow); }
 
-      .tactile-chip.active {
-        background: var(--blue);
-        border-color: var(--blue);
-        color: #fff;
-        box-shadow: 0 8px 20px var(--blue-glow);
-      }
-
-      .tactile-chip.goal.active {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-        box-shadow: 0 8px 20px var(--accent-glow);
-      }
-
-      .pane-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 22px;
-        padding-top: 16px;
-        border-top: 1px solid var(--border);
-      }
-
+      .pane-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
       .nav-btn {
-        padding: 10px 18px;
-        border-radius: 14px;
-        font-size: 13.5px;
-        font-weight: 800;
-        border: 1px solid var(--border);
-        background: var(--bg-soft);
-        color: var(--ink-1);
-        cursor: pointer;
-        transition: transform 0.24s var(--spring), background 0.2s;
+        padding: 9px 16px; border-radius: 13px; font-size: 13px; font-weight: 800;
+        border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-1); cursor: pointer;
+        transition: transform 0.22s var(--spring), background 0.18s;
       }
-
-      .nav-btn:hover { transform: translateY(-1.5px); }
+      .nav-btn:hover { transform: translateY(-1px); }
       .nav-btn:active { transform: scale(0.94); }
+      .nav-btn.next { background: var(--ink-1); color: var(--bg); border-color: var(--ink-1); }
 
-      .nav-btn.next {
-        background: var(--ink-1);
-        color: var(--bg);
-        border-color: var(--ink-1);
-      }
-
-      /* Right Live Console */
+      /* Right Sticky Dual-Mode Output Console */
       .live-console {
-        position: sticky;
-        top: 22px;
-        background: linear-gradient(180deg, rgba(20, 21, 30, 0.92), rgba(12, 13, 19, 0.96));
-        color: #f4f4f5;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 28px;
-        padding: 22px;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
+        position: sticky; top: 18px;
+        background: linear-gradient(180deg, rgba(19, 20, 29, 0.94), rgba(11, 12, 18, 0.97));
+        color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 26px; padding: 20px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; gap: 13px;
       }
 
-      .console-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+      .console-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .mac-dots { display: flex; gap: 6px; align-items: center; }
+      .mac-dot { width: 10px; height: 10px; border-radius: 50%; }
+      .mac-dot.r { background: #ff5f57; } .mac-dot.y { background: #febc2e; } .mac-dot.g { background: #28c840; }
+
+      /* Output Mode Segmented Switch */
+      .out-switch {
+        position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 11px; padding: 3px;
       }
-
-      .mac-dots { display: flex; gap: 7px; }
-      .mac-dot { width: 11px; height: 11px; border-radius: 50%; }
-      .mac-dot.r { background: #ff5f57; }
-      .mac-dot.y { background: #febc2e; }
-      .mac-dot.g { background: #28c840; }
-
-      .console-status {
-        font-size: 12px;
-        font-weight: 700;
-        color: #14d9b5;
-        display: flex;
-        align-items: center;
-        gap: 6px;
+      .out-thumb {
+        position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+        background: #ffffff; border-radius: 8px; transition: transform 0.35s var(--spring); z-index: 0;
       }
-
-      .slot-tray {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        min-height: 32px;
-        align-items: center;
+      .out-tab {
+        position: relative; z-index: 1; border: none; background: transparent; color: #b4b6c4;
+        font-size: 12px; font-weight: 800; padding: 6px 12px; cursor: pointer; white-space: nowrap; transition: color 0.2s;
       }
+      .out-tab.active { color: #111; }
 
+      .slot-tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; align-items: center; }
       .slot-pill {
-        font-size: 12px;
-        font-weight: 800;
-        padding: 5px 11px;
-        border-radius: 999px;
-        background: rgba(255, 77, 90, 0.2);
-        border: 1px solid rgba(255, 130, 140, 0.4);
-        color: #ffd0d5;
-        cursor: pointer;
-        animation: popIn 0.32s var(--spring);
-        transition: transform 0.2s var(--spring), background 0.2s;
+        font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+        background: rgba(255, 77, 90, 0.2); border: 1px solid rgba(255, 130, 140, 0.4); color: #ffd0d5;
+        cursor: pointer; animation: popIn 0.3s var(--spring);
       }
-
-      .slot-pill:hover { transform: scale(1.06); background: rgba(255, 77, 90, 0.42); }
-
-      @keyframes popIn {
-        0% { transform: scale(0.5); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-      }
+      .slot-pill:hover { background: rgba(255, 77, 90, 0.42); }
+      @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
       .code-box {
-        background: rgba(0, 0, 0, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 15px;
-        font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
-        font-size: 12.2px;
-        line-height: 1.62;
-        color: #e4e4e7;
-        white-space: pre-wrap;
-        max-height: 360px;
-        overflow-y: auto;
+        background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 15px; padding: 15px; font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+        font-size: 12.2px; line-height: 1.65; color: #e4e4e7; white-space: pre-wrap;
+        height: 365px; overflow-y: auto;
       }
+      .code-box::-webkit-scrollbar { width: 5px; }
+      .code-box::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
 
-      .console-btns { display: flex; gap: 10px; }
+      .console-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .console-btns .full { grid-column: 1 / -1; }
 
       .magnetic-btn {
-        flex: 1;
-        padding: 13px 16px;
-        border-radius: 15px;
-        border: none;
-        font-size: 14px;
-        font-weight: 800;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        transition: transform 0.26s var(--spring), filter 0.2s, background 0.25s;
+        padding: 11px 14px; border-radius: 14px; border: none; font-size: 13.5px; font-weight: 800;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        transition: transform 0.24s var(--spring), filter 0.18s, background 0.22s;
       }
-
-      .magnetic-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+      .magnetic-btn:hover { transform: translateY(-1.5px); filter: brightness(1.08); }
       .magnetic-btn:active { transform: scale(0.95); }
+      .magnetic-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 26px var(--accent-glow); }
+      .magnetic-btn.primary.copied { background: linear-gradient(135deg, #10b981, #14d9b5); box-shadow: 0 10px 26px var(--teal-glow); }
+      .magnetic-btn.secondary { background: rgba(255, 255, 255, 0.11); color: #fff; border: 1px solid rgba(255, 255, 255, 0.12); }
+      .magnetic-btn.export { background: rgba(20, 217, 181, 0.16); color: #5eead4; border: 1px solid rgba(20, 217, 181, 0.34); }
 
-      .magnetic-btn.primary {
-        background: linear-gradient(135deg, var(--accent), #ff7657);
-        color: #fff;
-        box-shadow: 0 12px 28px var(--accent-glow);
-      }
+      /* 20 Laws 3D Card Deck */
+      .deck-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+      .deck-title { font-size: 21px; font-weight: 900; letter-spacing: -0.02em; }
+      .seg-filter { display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 13px; padding: 4px; gap: 4px; }
+      .seg-btn { border: none; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 9px; cursor: pointer; transition: all 0.2s; }
+      .seg-btn.active { background: var(--ink-1); color: var(--bg); }
 
-      .magnetic-btn.primary.copied {
-        background: linear-gradient(135deg, #10b981, #14d9b5);
-        box-shadow: 0 12px 28px var(--teal-glow);
-      }
-
-      .magnetic-btn.shuffle {
-        flex: 0 0 auto;
-        background: rgba(255, 255, 255, 0.11);
-        color: #fff;
-      }
-
-      /* 20 Laws Spotlight 3D Card Deck */
-      .deck-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 18px;
-      }
-
-      .deck-title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
-
-      .seg-filter {
-        position: relative;
-        display: inline-flex;
-        background: var(--bg-elev);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 4px;
-        gap: 4px;
-      }
-
-      .seg-btn {
-        border: none;
-        background: transparent;
-        color: var(--ink-2);
-        font-size: 13px;
-        font-weight: 700;
-        padding: 7px 13px;
-        border-radius: 10px;
-        cursor: pointer;
-        transition: all 0.22s var(--smooth);
-      }
-
-      .seg-btn.active {
-        background: var(--ink-1);
-        color: var(--bg);
-      }
-
-      .deck-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-        perspective: 1200px;
-      }
-
+      .deck-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; perspective: 1200px; }
       @media (max-width: 1120px) { .deck-grid { grid-template-columns: repeat(3, 1fr); } }
       @media (max-width: 780px) { .deck-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 520px) { .deck-grid { grid-template-columns: 1fr; } }
 
       .law-card {
-        position: relative;
-        background: var(--bg-elev);
-        backdrop-filter: blur(18px);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 18px;
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        overflow: hidden;
-        transform-style: preserve-3d;
-        transition: transform 0.28s var(--spring), border-color 0.22s, box-shadow 0.28s;
+        position: relative; background: var(--bg-elev); backdrop-filter: blur(18px);
+        border: 1px solid var(--border); border-radius: 20px; padding: 16px; cursor: pointer;
+        display: flex; flex-direction: column; gap: 9px; overflow: hidden; transform-style: preserve-3d;
+        transition: transform 0.26s var(--spring), border-color 0.2s, box-shadow 0.26s;
       }
-
-      /* Mouse Spotlight Layer */
       .law-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 68%);
-        opacity: 0;
-        transition: opacity 0.25s;
-        pointer-events: none;
+        content: ""; position: absolute; inset: 0;
+        background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 68%);
+        opacity: 0; transition: opacity 0.24s; pointer-events: none;
       }
-
       .law-card:hover::before { opacity: 1; }
       .law-card:hover { border-color: var(--border-hi); }
+      .law-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow), 0 16px 34px var(--accent-glow); }
 
-      .law-card.selected {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 2px var(--accent-glow), 0 18px 36px var(--accent-glow);
-      }
-
-      .law-card.shuffling {
-        transform: scale(0.95);
-        border-color: var(--gold);
-        box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35);
-      }
-
-      .law-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .law-num {
-        font-family: ui-monospace, "SF Mono", monospace;
-        font-size: 12.5px;
-        font-weight: 900;
-        padding: 4px 9px;
-        border-radius: 8px;
-      }
-
+      .law-top { display: flex; align-items: center; justify-content: space-between; }
+      .law-num { font-family: ui-monospace, "SF Mono", monospace; font-size: 12px; font-weight: 900; padding: 3px 8px; border-radius: 7px; }
       .c-interrupt .law-num { background: var(--accent-glow); color: var(--accent); }
       .c-curiosity .law-num { background: var(--blue-glow); color: var(--blue); }
       .c-action .law-num { background: var(--teal-glow); color: var(--teal); }
 
       .law-toggle {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        border: 1.5px solid var(--border-hi);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        font-weight: 900;
-        color: var(--ink-3);
-        transition: all 0.28s var(--spring);
+        width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border-hi);
+        display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--ink-3);
+        transition: all 0.26s var(--spring);
       }
+      .law-card.selected .law-toggle { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(360deg) scale(1.06); }
+      .law-name { font-size: 15.5px; font-weight: 850; }
+      .law-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; }
+      .law-ex { margin-top: auto; font-size: 12px; font-weight: 600; color: var(--ink-1); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; }
 
-      .law-card.selected .law-toggle {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-        transform: rotate(360deg) scale(1.08);
-      }
-
-      .law-name { font-size: 16px; font-weight: 850; letter-spacing: -0.01em; }
-      .law-desc { font-size: 12.8px; color: var(--ink-2); line-height: 1.5; }
-      .law-ex {
-        margin-top: auto;
-        font-size: 12.3px;
-        font-weight: 600;
-        color: var(--ink-1);
-        background: var(--bg-soft);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 9px 11px;
-      }
-
-      /* Dynamic Island Floating Dock */
+      /* Dynamic Island Dock */
       .island {
-        position: fixed;
-        left: 50%;
-        bottom: 20px;
-        transform: translateX(-50%);
-        z-index: 90;
-        background: rgba(14, 15, 22, 0.9);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 999px;
-        padding: 9px 12px 9px 18px;
-        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        transition: transform 0.35s var(--spring), padding 0.3s var(--spring);
+        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90;
+        background: rgba(13, 14, 21, 0.92); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+        color: #fff; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
+        padding: 8px 10px 8px 16px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+        display: flex; align-items: center; gap: 10px;
       }
-
-      .island:hover { transform: translateX(-50%) translateY(-2px); }
-
-      .island-info {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 13px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      .island-badge {
-        background: var(--accent);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 900;
-        padding: 2px 8px;
-        border-radius: 999px;
-      }
-
-      .island-btn {
-        border: none;
-        border-radius: 999px;
-        padding: 8px 15px;
-        font-size: 13px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: transform 0.22s var(--spring);
-      }
-
+      .island-info { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+      .island-badge { background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+      .island-btn { border: none; border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: transform 0.2s var(--spring); white-space: nowrap; }
       .island-btn:active { transform: scale(0.92); }
       .island-btn.roll { background: rgba(255, 255, 255, 0.13); color: #fff; }
+      .island-btn.dl { background: rgba(20, 217, 181, 0.2); color: #5eead4; }
       .island-btn.go { background: #fff; color: #111; }
 
-      /* Micro Confetti Particle */
-      .spark {
-        position: fixed;
-        width: 8px;
-        height: 8px;
-        border-radius: 2px;
-        pointer-events: none;
-        z-index: 200;
-      }
+      .spark { position: fixed; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; z-index: 200; }
 
       /* SOP Modal */
       .modal-mask {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(8px);
-        z-index: 150;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.25s;
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(8px); z-index: 150;
+        display: flex; align-items: center; justify-content: center; padding: 20px;
+        opacity: 0; pointer-events: none; transition: opacity 0.24s;
       }
-
       .modal-mask.open { opacity: 1; pointer-events: auto; }
-
       .modal-box {
-        background: var(--bg-solid);
-        color: var(--ink-1);
-        border: 1px solid var(--border-hi);
-        border-radius: 26px;
-        max-width: 680px;
-        width: 100%;
-        padding: 28px;
-        box-shadow: var(--shadow-xl);
-        transform: scale(0.92) translateY(16px);
-        transition: transform 0.35s var(--spring);
+        background: var(--bg-solid); color: var(--ink-1); border: 1px solid var(--border-hi);
+        border-radius: 24px; max-width: 680px; width: 100%; padding: 26px; box-shadow: var(--shadow-xl);
+        transform: scale(0.92) translateY(14px); transition: transform 0.34s var(--spring);
       }
-
       .modal-mask.open .modal-box { transform: scale(1) translateY(0); }
-
-      .sop-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin: 18px 0 22px;
-      }
-
+      .sop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 16px 0 20px; }
       @media (max-width: 560px) { .sop-grid { grid-template-columns: 1fr; } }
-
-      .sop-item {
-        background: var(--bg-soft);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 14px;
-      }
-
-      .sop-item strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--accent); }
-      .sop-item p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+      .sop-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 13px; }
+      .sop-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--accent); }
+      .sop-item p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
     </style>
   </head>
   <body>
@@ -863,12 +411,11 @@
     <div class="grid-bg"></div>
 
     <div class="wrap">
-      <!-- Floating Glass Navbar -->
       <nav class="topbar">
         <div class="brand">
           <div class="brand-logo">🪝</div>
           <span>HookCraft Studio</span>
-          <span class="brand-tag">60fps Interactive</span>
+          <span class="brand-pill">16 行业 × 10 平台</span>
         </div>
         <div class="top-actions">
           <button class="icon-btn" id="openSopBtn" type="button">📖 小白规范</button>
@@ -878,40 +425,38 @@
         </div>
       </nav>
 
-      <!-- Hero -->
       <header class="hero">
         <div class="hero-pill">
           <span class="pulse-dot"></span>
-          <span>全行业产品定义 × 20 条心理学爆款钩子引擎</span>
+          <span>16 大行业模板 · 10 大内容与电商平台 · 支持一键直出文案 & 导出 .md 文档</span>
         </div>
         <h1>像玩游戏一样，孵化你的<span class="grad-text">行业爆款</span></h1>
         <p class="hero-sub">
-          小白 0 门槛：按 4 步点选行业、填大白话痛点、挂载心理学卡片，实时生成喂给任意 AI 的商业级孵化指令。
+          小白零门槛：点选行业、填大白话痛点、选平台与目标，右侧即时生成「可直接发布的文案初稿」与「专属 AI 提示词」，一键复制或导出文档。
         </p>
       </header>
 
-      <!-- Main Bento Workbench -->
       <section class="studio-shell">
         <div class="glass-panel">
-          <!-- Spring Sliding Stepper -->
           <div class="stepper-track" id="stepperTrack">
             <div class="stepper-thumb" id="stepperThumb"></div>
             <button class="step-tab active" data-step="0" type="button">① 定行业</button>
             <button class="step-tab" data-step="1" type="button">② 定产品</button>
-            <button class="step-tab" data-step="2" type="button">③ 选目标</button>
-            <button class="step-tab" data-step="3" type="button">④ 配法则</button>
+            <button class="step-tab" data-step="2" type="button">③ 选平台目标</button>
+            <button class="step-tab" data-step="3" type="button">④ 语气与导出</button>
           </div>
 
-          <!-- Pane 1: Industry -->
+          <!-- Pane 1: 16 Industries + Search -->
           <div class="step-pane active" data-pane="0">
             <div class="pane-head">
               <div class="pane-title">选择你的行业赛道（16 大赛道）</div>
-              <span class="pane-hint">点击自动填入小白范例 · 可滚动</span>
+              <span class="pane-hint">点击即刻载入小白范例</span>
             </div>
+            <input class="mini-search" id="indSearch" type="search" placeholder="🔍 搜索行业（如：旅游、酒店、装修、汽车、法律、宠物...）" />
             <div class="ind-grid" id="indGrid"></div>
             <div class="pane-footer">
-              <span class="pane-hint">选好行业后，产品模板已自动填好</span>
-              <button class="nav-btn next" data-go="1" type="button">下一步：微调产品 →</button>
+              <span class="pane-hint">选好行业后，产品与痛点模板已自动填好</span>
+              <button class="nav-btn next" data-go="1" type="button">下一步：定产品 →</button>
             </div>
           </div>
 
@@ -919,13 +464,13 @@
           <div class="step-pane" data-pane="1">
             <div class="pane-head">
               <div class="pane-title">用大白话定义你的产品</div>
-              <span class="pane-hint">越具体，AI 越不假</span>
+              <span class="pane-hint">越具体，直出文案越像爆款</span>
             </div>
             <div class="field-stack">
               <div class="field-row">
                 <div class="field">
                   <label for="inProduct">产品 / 服务名称</label>
-                  <input id="inProduct" type="text" placeholder="卖什么具体产品？" />
+                  <input id="inProduct" type="text" placeholder="卖什么具体产品或服务？" />
                 </div>
                 <div class="field">
                   <label for="inAudience">目标客户是谁</label>
@@ -937,8 +482,8 @@
                 <input id="inPain" type="text" placeholder="他们现在最头疼什么？" />
               </div>
               <div class="field">
-                <label for="inValue">你的核心卖点 / 差异化优势（带数字最佳）</label>
-                <textarea id="inValue" placeholder="为什么买你而不是别人？"></textarea>
+                <label for="inValue">核心卖点 / 真实对比数据</label>
+                <textarea id="inValue" placeholder="为什么买你而不是别人？带时间/价格/效果对比最佳"></textarea>
               </div>
             </div>
             <div class="pane-footer">
@@ -947,45 +492,49 @@
             </div>
           </div>
 
-          <!-- Pane 3: Platform & Goal -->
+          <!-- Pane 3: 10 Platforms + 4 Goals -->
           <div class="step-pane" data-pane="2">
             <div class="pane-head">
-              <div class="pane-title">选渠道与商业目标</div>
-              <span class="pane-hint">切换目标自动推荐黄金法则</span>
+              <div class="pane-title">选择发布平台（10 大渠道）与目标</div>
+              <span class="pane-hint">不同平台自动切换专属排版结构</span>
             </div>
-            <div style="font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px;">发布平台（自动匹配字数规范）</div>
-            <div class="chip-group" id="platChips"></div>
+            <div class="plat-grid" id="platGrid"></div>
 
-            <div style="font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px;">商业目标（点击智能装配 3 条法则）</div>
+            <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:7px;">核心商业目标（点击自动推荐 3 条心理学法则）</div>
             <div class="chip-group" id="goalChips"></div>
 
             <div class="pane-footer">
               <button class="nav-btn" data-go="1" type="button">← 上一步</button>
-              <button class="nav-btn next" data-go="3" type="button">下一步：微调心理学卡片 →</button>
+              <button class="nav-btn next" data-go="3" type="button">下一步：调语气与一键导出 →</button>
             </div>
           </div>
 
-          <!-- Pane 4: Laws Quick Control -->
+          <!-- Pane 4: Tone + Quick Export -->
           <div class="step-pane" data-pane="3">
             <div class="pane-head">
-              <div class="pane-title">心理学引擎已就绪</div>
-              <span class="pane-hint">推荐挂载 2–3 条跨模块法则</span>
+              <div class="pane-title">选择文案语气 & 一键导出交付</div>
+              <span class="pane-hint">右侧可切换「直出文案」与「AI 指令」</span>
             </div>
-            <p style="font-size:14px;color:var(--ink-2);line-height:1.65;margin-bottom:16px;">
-              系统已根据你的商业目标自动点亮了黄金法则。你可以点击下方任意 <strong>3D 卡片</strong>自由增减，或者点「🎲 摇出黄金组合」体验随机灵感碰撞！
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="nav-btn next" id="scrollDeckBtn" type="button">👇 去下方卡片库挑选</button>
-              <button class="nav-btn" id="paneShuffleBtn" type="button">🎲 老虎机随机摇 3 条</button>
+            <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">文案人设语气</div>
+            <div class="chip-group" id="toneChips"></div>
+
+            <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:16px;padding:15px;margin-top:8px;">
+              <div style="font-size:13.5px;font-weight:800;margin-bottom:6px;">🎉 小白 3 种一键导出方式：</div>
+              <p style="font-size:12.8px;color:var(--ink-2);line-height:1.6;">
+                1. 点右侧 <strong>「✨ 直出文案草稿」</strong>：无需登录任何 AI，直接拿到按当前平台排好版的完整文案初稿；<br />
+                2. 点右侧 <strong>「⚡ AI 深度指令」</strong>：一键复制喂给 DeepSeek / ChatGPT / Gemini 深度润色；<br />
+                3. 点 <strong>「⬇️ 导出 .md 全案」</strong>：把产品定义卡 + 直出文案 + AI 指令打包下载成文档留存。
+              </p>
             </div>
+
             <div class="pane-footer">
               <button class="nav-btn" data-go="2" type="button">← 上一步</button>
-              <button class="nav-btn next" id="paneCopyBtn" type="button">⚡ 直接复制右侧指令</button>
+              <button class="nav-btn next" id="paneExportBtn" type="button">⬇️ 一键导出完整文案包 (.md)</button>
             </div>
           </div>
         </div>
 
-        <!-- Right Live Preview Console -->
+        <!-- Right Dual-Mode Live Output Console -->
         <aside class="live-console">
           <div class="console-bar">
             <div class="mac-dots">
@@ -993,7 +542,11 @@
               <span class="mac-dot y"></span>
               <span class="mac-dot g"></span>
             </div>
-            <div class="console-status"><span class="pulse-dot" style="width:7px;height:7px;"></span>LIVE PROMPT ENGINE</div>
+            <div class="out-switch" id="outSwitch">
+              <div class="out-thumb" id="outThumb"></div>
+              <button class="out-tab active" data-mode="draft" type="button">✨ 一键直出文案</button>
+              <button class="out-tab" data-mode="prompt" type="button">⚡ AI 深度指令</button>
+            </div>
           </div>
 
           <div class="slot-tray" id="slotTray"></div>
@@ -1001,18 +554,19 @@
           <pre class="code-box" id="codeBox"></pre>
 
           <div class="console-btns">
-            <button class="magnetic-btn shuffle" id="shuffleBtn" type="button" title="随机摇出 3 条跨模块法则">🎲 摇一摇</button>
-            <button class="magnetic-btn primary" id="copyBtn" type="button">⚡ 一键复制孵化指令</button>
+            <button class="magnetic-btn primary full" id="copyMainBtn" type="button">📋 复制当前直出文案</button>
+            <button class="magnetic-btn secondary" id="shuffleBtn" type="button">🎲 摇 3 条法则</button>
+            <button class="magnetic-btn export" id="exportBtn" type="button">⬇️ 导出 .md 文档</button>
           </div>
         </aside>
       </section>
 
-      <!-- 20 Interactive 3D Spotlight Law Cards -->
+      <!-- 20 Laws 3D Card Deck -->
       <section id="deckSection">
         <div class="deck-header">
           <div>
             <h2 class="deck-title">🧠 20 条心理学钩子卡片库</h2>
-            <p class="pane-hint">悬浮体验 3D 聚光灯微交互 · 点击卡片即刻挂载到工作台</p>
+            <p class="pane-hint">点击任意卡片实时挂载或卸载 · 右侧文案与指令 0 延迟同步更新</p>
           </div>
           <div class="seg-filter" id="segFilter">
             <button class="seg-btn active" data-cat="all" type="button">全部 20</button>
@@ -1021,48 +575,48 @@
             <button class="seg-btn" data-cat="action" type="button">绿 · 冲击</button>
           </div>
         </div>
-
         <div class="deck-grid" id="deckGrid"></div>
       </section>
     </div>
 
-    <!-- Dynamic Island Floating Dock -->
+    <!-- Dynamic Island Dock -->
     <div class="island" role="region" aria-label="快捷灵动岛">
       <div class="island-info">
-        <span class="pulse-dot" style="width:7px;height:7px;"></span>
+        <span class="pulse-dot"></span>
         <span id="islandInd">AI / 效率工具</span>
         <span class="island-badge" id="islandCount">3 条法则</span>
       </div>
       <button class="island-btn roll" id="islandRoll" type="button">🎲 摇组合</button>
-      <button class="island-btn go" id="islandCopy" type="button">⚡ 复制指令</button>
+      <button class="island-btn dl" id="islandExport" type="button">⬇️ 导出</button>
+      <button class="island-btn go" id="islandCopy" type="button">📋 复制文案</button>
     </div>
 
     <!-- Beginner SOP Modal -->
     <div class="modal-mask" id="sopModal">
       <div class="modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="font-size:20px;font-weight:900;">📖 小白 1 分钟上手规范</h2>
+          <h2 style="font-size:19px;font-weight:900;">📖 小白 1 分钟上手规范</h2>
           <button class="icon-btn" id="closeSopBtn" type="button">✕ 关闭</button>
         </div>
-        <p style="font-size:13.5px;color:var(--ink-2);margin-top:8px;">
-          不需要懂 Prompt 工程，只要按「四维定义法」点选 4 步，工作台会自动把你的行业和 20 条心理学法则打包成商业级指令：
+        <p style="font-size:13px;color:var(--ink-2);margin-top:8px;">
+          不需要懂 Prompt，按左侧 4 步点选，工作台直接为你生成「可发平台的爆款初稿」+「AI 深度润色指令」：
         </p>
         <div class="sop-grid">
           <div class="sop-item">
-            <strong>① 定行业（一键套范例）</strong>
-            <p>点选最接近你的行业卡片，系统自动填入一整套真实产品与痛点范例，照改即可。</p>
+            <strong>① 定行业（16 大赛道）</strong>
+            <p>支持搜索或直接点选行业，系统立刻填好一套真实的产品、人群与痛点范例。</p>
           </div>
           <div class="sop-item">
-            <strong>② 定产品（说大白话）</strong>
-            <p>写清卖什么、卖给谁、最痛的坑、核心优势。避开“赋能/闭环”等假大空词。</p>
+            <strong>② 定产品（大白话 4 问）</strong>
+            <p>把范例里的词换成你自己的产品与核心优势，避免“赋能/闭环”等假大空话术。</p>
           </div>
           <div class="sop-item">
-            <strong>③ 选目标（自动配法则）</strong>
-            <p>选破圈、种草、成交或树权威，系统自动为你匹配转化率最高的 3 条心理学法则。</p>
+            <strong>③ 选平台与商业目标</strong>
+            <p>支持小红书、抖音、视频号、X、YouTube、B站、公众号、朋友圈、详情页等 10 大渠道。</p>
           </div>
           <div class="sop-item">
-            <strong>④ 喂给任意 AI</strong>
-            <p>点「一键复制孵化指令」粘贴给 DeepSeek / ChatGPT / Gemini / 豆包，立出定位+卖点+5版开头。</p>
+            <strong>④ 一键直出 & 导出文档</strong>
+            <p>直接复制右侧「直出文案」修改发布，或点「导出 .md」打包保存完整定位+文案+Prompt。</p>
           </div>
         </div>
         <button class="magnetic-btn primary" id="startUseBtn" type="button" style="width:100%;">我明白了，开始孵化 🚀</button>
@@ -1070,10 +624,9 @@
     </div>
 
     <script>
-      // Subtle Web Audio Tactile Sound Engine (zero external files)
       let soundOn = true;
       let audioCtx = null;
-      function playTick(freq = 560, dur = 0.035, type = "sine") {
+      function playTick(freq = 560, dur = 0.032, type = "sine") {
         if (!soundOn) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1081,8 +634,8 @@
           const gain = audioCtx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
-          gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.32, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -1091,55 +644,57 @@
         } catch {}
       }
 
-      // Micro Confetti Burst (60fps GPU transform)
       function burst(x, y) {
         const colors = ["#ff4d5a", "#4f8cff", "#14d9b5", "#fbbf24", "#ffffff"];
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 16; i++) {
           const el = document.createElement("div");
           el.className = "spark";
           el.style.left = x + "px";
           el.style.top = y + "px";
           el.style.background = colors[i % colors.length];
           document.body.appendChild(el);
-          const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
-          const dist = 42 + Math.random() * 68;
-          const dx = Math.cos(angle) * dist;
-          const dy = Math.sin(angle) * dist - 20;
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+          const dist = 38 + Math.random() * 62;
           el.animate(
             [
               { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
-              { transform: `translate(${dx}px, ${dy}px) scale(0.2) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+              { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 18}px) scale(0.2) rotate(${Math.random() * 360}deg)`, opacity: 0 }
             ],
-            { duration: 540 + Math.random() * 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+            { duration: 500 + Math.random() * 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
           ).onfinish = () => el.remove();
         }
       }
 
       const INDUSTRIES = [
         { id: "ai_tech", ico: "🤖", name: "AI / 效率工具", meta: "SaaS · 插件 · 工作流", product: "AI 自动剪辑与口播提效工作流", audience: "想做短视频但没时间剪辑的自媒体人、个体创业者", pain: "拍完一条 2 分钟视频剪辑要花 4 小时，做着做着就断更", value: "输入文案 10 分钟自动生成配音、字幕与分镜，实测效率提升 5 倍" },
-        { id: "travel", ico: "✈️", name: "旅游 / 酒店 / 门票", meta: "景区 · 民宿 · 亲子游", product: "江浙沪周末高颜值温泉民宿 + 景区免排队通票", audience: "周末想带娃或情侣出游、怕踩雷又懒得做攻略的城市白领", pain: "照网红图订的酒店货不对板，去景区排队 2 小时玩 10 分钟，花冤枉钱受累", value: "实拍无滤镜踩点验证，含早晚双餐+VIP 快速通道门票，人均不到 399 住进风景里" },
+        { id: "travel", ico: "✈️", name: "旅游 / 酒店 / 门票", meta: "景区 · 民宿 · 亲子游", product: "江浙沪周末温泉民宿 + 景区免排队通票", audience: "周末想带娃或情侣出游、怕踩雷又懒得做攻略的城市白领", pain: "照网红图订的酒店货不对板，去景区排队 2 小时玩 10 分钟", value: "实拍无滤镜踩点验证，含早晚双餐+VIP 快速通道，人均不到 399" },
         { id: "beauty", ico: "✨", name: "美妆 / 个护", meta: "护肤 · 彩妆 · 功效品", product: "敏感肌精简修护精华液", audience: "换季泛红起皮、涂什么都刺痛的 22-35 岁女生", pain: "买了一堆大牌护肤品层层叠加，皮肤屏障反而越来越薄", value: "0 香精 0 酒精极简配方，1 瓶替代水乳精华，实测 7 天退红稳态" },
         { id: "food", ico: "🥗", name: "餐饮 / 大健康", meta: "轻食 · 控糖 · 滋补", product: "低 GI 控糖代餐轻食盒", audience: "久坐不动、饭后犯困又管不住嘴的上班族", pain: "吃水煮菜坚持不到 3 天就暴食反弹，点外卖又油腻发胖", value: "3 分钟开袋即食，高蛋白饱腹 5 小时，热量不到普通外卖一半" },
-        { id: "home_deco", ico: "🏠", name: "房产 / 装修 / 家居", meta: "翻新 · 定制 · 租房避坑", product: "二手老房 15 天局部厨卫快装方案", audience: "预算有限、不想大拆大改又受不了老破小厨卫的刚需业主", pain: "找传统装修公司动辄工期 3 个月、增项翻倍，住得糟心又怕被坑", value: "一口价合同零增项，15 天标准化焕新，拎包入住环保即住" },
-        { id: "auto", ico: "🚗", name: "汽车 / 测评 / 车后", meta: "新能源 · 二手车 · 养护", product: "新能源车主全车隐形车衣 + 二手车独立检测", audience: "刚提新车怕剐蹭，或想买二手车怕买到事故水泡车的车主", pain: "4S 店报价虚高一倍，二手车商套路深，小白根本看不出调表翻新", value: "268 项专业漆面与三电检测出报告，源头直贴质保 10 年，省下 40% 冤枉钱" },
-        { id: "law_fin", ico: "⚖️", name: "法律 / 财税 / 保险", meta: "普法 · 节税 · 家庭保障", product: "中小微企业合同审查与合规节税顾问", audience: "年流水百万以上、不懂法务财税的小微企业老板与个体户", pain: "签了坑人合同货款要不回来，糊里糊涂多交冤枉税还埋下稽查隐患", value: "10 年资深律师+注册会计师联合把关，1 次梳理堵住 90% 经营风险" },
-        { id: "agri", ico: "🌾", name: "农特产 / 产地直发", meta: "鲜果 · 茶叶 · 原产地", product: "云南高海拔树熟冰糖心苹果（产地现摘直发）", audience: "给家里老人孩子买水果、讨厌催熟打蜡冷库果的家庭主妇", pain: "超市买的高价水果看着光鲜却干柴没味，不知道放了几个月冷库", value: "凌晨果园现摘不打蜡不泡药，坏果包赔，顺丰 48 小时直达餐桌" },
-        { id: "pet_baby", ico: "🐾", name: "宠物 / 母婴 / 亲子", meta: "养宠 · 育儿 · 遛娃好物", product: "0 谷物高肉低敏烘焙猫粮", audience: "操心主子软便掉毛、成分党精养的 90/00 后铲屎官", pain: "大牌膨化粮油腻黑下巴，网红粮配料表虚标，换一次粮拉肚子一周", value: "88% 鲜肉低温烘焙不喷油，每批附第三方质检报告，实测 14 天便便成型" },
-        { id: "health_med", ico: "🏥", name: "口腔 / 养生 / 康养", meta: "正畸 · 体检 · 中医调理", product: "数字化隐形矫正方案（免费 3D 口扫预测）", audience: "在意露齿笑、怕钢牙磨嘴又担心乱收费的职场年轻人", pain: "去诊所拍完片被各种推销焦虑，报价从一万到五万完全看不懂", value: "3 分钟 3D 口扫先看矫正后效果，透明一口价无隐形消费，周末可约" },
-        { id: "home_srv", ico: "🧹", name: "家政 / 收纳 / 维修", meta: "清洗 · 整理 · 同城上门", product: "全屋高温蒸汽空调油烟机深度拆洗", audience: "没时间打扫、家里有娃有老人注重空气卫生的同城家庭", pain: "空调吹出霉味、油烟机滴油，路边游击队洗不干净还乱加维修费", value: "140°C 高温除菌率 99%，全程明码标价不推销，洗完像换了台新机器" },
-        { id: "edu", ico: "📚", name: "知识付费 / IP", meta: "课程 · 社群 · 咨询", product: "零基础 AI 副业实战营", audience: "想下班增加副业收入但完全不懂代码的普通职场人", pain: "收藏了几百个免费教程从没打开，听完大课还是不知道怎么变现", value: "手把手带跑 3 个真实可收款小项目，21 天跑通第一笔副业闭环" },
-        { id: "b2b", ico: "💼", name: "SaaS / 企业服务", meta: "B2B · CRM · 降本增效", product: "自动化客户线索跟进 CRM", audience: "10-50 人中小企业的销售总监与老板", pain: "花大价钱买来的线索销售忘跟进、离职带走，流失率超 60%", value: "线索自动分配+超时预警+话术辅助，上线 30 天成交转化提升 38%" },
-        { id: "local", ico: "🏪", name: "实体门店 / 本地生活", meta: "理疗 · 餐饮 · 体验馆", product: "社区肩颈筋膜深度放松馆", audience: "长期低头看电脑、肩颈僵硬失眠的周边白领", pain: "去普通按摩店按完只爽 1 小时，还一直被推销办高价年卡", value: "全程无推销不办卡，45 分钟精准松解斜方肌，按完当晚睡得香" },
+        { id: "home_deco", ico: "🏠", name: "房产 / 装修 / 家居", meta: "翻新 · 定制 · 租房避坑", product: "二手老房 15 天局部厨卫快装方案", audience: "预算有限、不想大拆大改又受不了老破小厨卫的刚需业主", pain: "传统装修工期动辄 3 个月、增项翻倍，住得糟心又怕被坑", value: "一口价合同零增项，15 天标准化焕新，环保材料完工即住" },
+        { id: "auto", ico: "🚗", name: "汽车 / 测评 / 车后", meta: "新能源 · 二手车 · 养护", product: "新能源隐形车衣 + 二手车独立检测", audience: "刚提新车怕剐蹭，或想买二手车怕买到事故水泡车的车主", pain: "4S 店报价虚高一倍，二手车商套路深，小白看不出调表翻新", value: "268 项专业漆面与三电检测出报告，源头直贴质保 10 年省 40%" },
+        { id: "law_fin", ico: "⚖️", name: "法律 / 财税 / 保险", meta: "普法 · 节税 · 家庭保障", product: "中小微企业合同审查与合规节税顾问", audience: "年流水百万以上、不懂法务财税的小微企业老板与个体户", pain: "签了坑人合同货款要不回来，多交冤枉税还埋下稽查隐患", value: "10 年资深律师+注册会计师联合把关，1 次梳理堵住 90% 风险" },
+        { id: "agri", ico: "🌾", name: "农特产 / 产地直发", meta: "鲜果 · 茶叶 · 原产地", product: "云南高海拔树熟冰糖心苹果（现摘直发）", audience: "给家里老人孩子买水果、讨厌催熟打蜡冷库果的家庭主妇", pain: "超市高价水果看着光鲜却干柴没味，不知道放了几个月冷库", value: "凌晨果园现摘不打蜡不泡药，坏果包赔，顺丰 48 小时直达" },
+        { id: "pet_baby", ico: "🐾", name: "宠物 / 母婴 / 亲子", meta: "养宠 · 育儿 · 遛娃好物", product: "0 谷物高肉低敏烘焙猫粮", audience: "操心主子软便掉毛、成分党精养的 90/00 后铲屎官", pain: "大牌膨化粮油腻黑下巴，网红粮配料虚标，换粮拉肚子一周", value: "88% 鲜肉低温烘焙不喷油，附第三方质检报告，14 天便便成型" },
+        { id: "health_med", ico: "🏥", name: "口腔 / 养生 / 康养", meta: "正畸 · 体检 · 中医调理", product: "数字化隐形矫正方案（免费 3D 口扫）", audience: "在意露齿笑、怕钢牙磨嘴又担心乱收费的职场年轻人", pain: "去诊所拍完片被各种制造焦虑推销，报价从一万到五万看不懂", value: "3 分钟 3D 口扫先看矫正效果，透明一口价无隐形消费" },
+        { id: "home_srv", ico: "🧹", name: "家政 / 收纳 / 维修", meta: "清洗 · 整理 · 同城上门", product: "全屋高温蒸汽空调油烟机深度拆洗", audience: "没时间打扫、家里有娃有老人注重空气卫生的同城家庭", pain: "空调吹出霉味、油烟机滴油，路边游击队洗不干净还乱加钱", value: "140°C 高温除菌率 99%，全程明码标价不推销，洗完像新机" },
+        { id: "edu", ico: "📚", name: "知识付费 / IP", meta: "课程 · 社群 · 咨询", product: "零基础 AI 副业实战营", audience: "想下班增加副业收入但完全不懂代码的普通职场人", pain: "收藏几百个免费教程从没打开，听完大课还是不知道怎么变现", value: "手把手带跑 3 个真实可收款小项目，21 天跑通第一笔副业闭环" },
+        { id: "b2b", ico: "💼", name: "SaaS / 企业服务", meta: "B2B · CRM · 降本增效", product: "自动化客户线索跟进 CRM", audience: "10-50 人中小企业的销售总监与老板", pain: "花大价钱买来的线索销售忘跟进、离职带走，流失率超 60%", value: "线索自动分配+超时预警+话术辅助，上线 30 天成交率提升 38%" },
+        { id: "local", ico: "🏪", name: "实体门店 / 本地生活", meta: "理疗 · 餐饮 · 体验馆", product: "社区肩颈筋膜深度放松馆", audience: "长期低头看电脑、肩颈僵硬失眠的周边白领", pain: "普通按摩店按完只爽 1 小时，还一直被推销办高价年卡", value: "全程无推销不办卡，45 分钟精准松解斜方肌，按完当晚睡得香" },
         { id: "ecom", ico: "📦", name: "电商 / 新消费", meta: "家居 · 数码 · 爆品", product: "人体工学护腰折叠午休椅", audience: "每天伏案 8 小时以上、午休只能趴桌子手麻的办公族", pain: "趴桌睡醒脖子疼胃胀气，普通折叠床占地方又不好收纳", value: "3 秒展开 155° 零重力平躺，收起仅占 0.1㎡，久坐午休二合一" },
         { id: "custom", ico: "✏️", name: "自定义行业", meta: "空白模板 · 自由定义", product: "", audience: "", pain: "", value: "" }
       ];
 
       const PLATFORMS = [
-        { id: "xhs", label: "📕 小红书图文", rule: "标题 ≤ 20 字，首段 ≤ 50 字，带真实生活感与视觉锚点" },
-        { id: "dy", label: "🎬 抖音 / 视频号口播", rule: "前 3 秒口播 ≤ 35 字，极度口语化、像真人聊天" },
-        { id: "x", label: "𝕏 X / Twitter", rule: "1–2 句强观点开头 ≤ 45 字，短句换行有节奏感" },
-        { id: "wx", label: "💬 朋友圈私域", rule: "像熟人分享真实踩坑与干货，拒绝群发广告腔" },
-        { id: "pdp", label: "🛒 电商详情页", rule: "首屏大标题 ≤ 18 字 + 副标题痛点对比，3 秒看懂为什么买" }
+        { id: "xhs", name: "📕 小红书图文", tag: "强封面+搜索", rule: "标题 ≤ 20 字带符号/数字，首段 ≤ 50 字痛点破冰，配真实感分段与 #标签" },
+        { id: "dy", name: "🎬 抖音短视频", tag: "前3秒停滑", rule: "前 3 秒口播 ≤ 30 字极度口语化，快节奏短句，中段反转+结尾引导评论" },
+        { id: "sph", name: "📺 微信视频号", tag: "社交转发", rule: "真诚平实口播，强生活共鸣/实用干货，结尾自然引导转发给家人或同行" },
+        { id: "x", name: "𝕏 X / Twitter", tag: "观点锐度", rule: "首推 ≤ 45 字（或英文 ≤ 25 words）强反常识观点，短句换行，适合 Thread 展开" },
+        { id: "yt", name: "▶️ YouTube / Shorts", tag: "高CTR标题", rule: "高点击率标题 + 封面 4 字视觉大字 + 前 15 秒强悬念/对比 Hook 留住观众" },
+        { id: "bili", name: "🅱️ B 站中长视频", tag: "硬核干货", rule: "实测/拆解型标题，开头亮出惊人对比结果，自然融入弹幕互动梗与结构进度" },
+        { id: "gzh", name: "📰 微信公众号", tag: "深度阅读", rule: "强情绪/悬念标题（22 字内），开头用真实场景或反差故事切入，结尾引导在看" },
+        { id: "wx", name: "💬 朋友圈 / 私域", tag: "熟人信任", rule: "像朋友随手分享真实踩坑与好物，拒绝群发广告腔，自然引出私聊或评论" },
+        { id: "pdp", name: "🛒 电商详情页", tag: "3秒促单", rule: "首屏大标题 ≤ 16 字 + 痛点前后对比 + 量化核心卖点 + 零风险信任背书" },
+        { id: "live", name: "🎙️ 直播 / 播客开场", tag: "留人话术", rule: "前 10 秒强提问互动留人，抛出具体痛点福利钩子，引导公屏扣字拉高热度" }
       ];
 
       const GOALS = [
@@ -1147,6 +702,13 @@
         { id: "seed", label: "🌱 痛点种草", rec: ["06", "09", "13"], desc: "戳痛点并用真实细节与反转建信任" },
         { id: "convert", label: "💰 留资成交", rec: ["18", "19", "15"], desc: "直击困扰、量化收益并推动立刻行动" },
         { id: "brand", label: "🏆 树权威认知", rec: ["17", "20", "16"], desc: "输出独立逆向视角与行业真相" }
+      ];
+
+      const TONES = [
+        { id: "friend", label: "😊 真诚朋友聊", style: "像靠谱老朋友喝咖啡聊天，真诚、口语化、零推销感" },
+        { id: "sharp", label: "⚡ 犀利破局风", style: "观点直接犀利、敢说大实话、一针见血拆穿行业套路" },
+        { id: "pro", label: "🔬 硬核科普风", style: "逻辑清晰、数据与实测说话、理性克制、高专业信任度" },
+        { id: "humor", label: "😄 幽默自嘲风", style: "轻松带点自嘲和生活梗，笑完顺理成章记住产品卖点" }
       ];
 
       const LAWS = [
@@ -1174,9 +736,12 @@
 
       const state = {
         step: 0,
-        indId: "ai_tech",
+        indId: "travel",
+        indSearch: "",
         platId: "xhs",
         goalId: "traffic",
+        toneId: "friend",
+        outMode: "draft",
         cat: "all",
         laws: new Set(["05", "03", "08"])
       };
@@ -1188,7 +753,7 @@
 
       function goStep(idx) {
         state.step = idx;
-        playTick(480 + idx * 70, 0.03);
+        playTick(480 + idx * 65, 0.03);
         document.getElementById("stepperThumb").style.transform = `translateX(${idx * 100}%)`;
         document.querySelectorAll(".step-tab").forEach((t, i) => t.classList.toggle("active", i === idx));
         document.querySelectorAll(".step-pane").forEach((p, i) => p.classList.toggle("active", i === idx));
@@ -1210,7 +775,9 @@
       }
 
       function renderIndustries() {
-        document.getElementById("indGrid").innerHTML = INDUSTRIES.map(
+        const q = state.indSearch.trim().toLowerCase();
+        const filtered = INDUSTRIES.filter((i) => !q || `${i.name} ${i.meta} ${i.product}`.toLowerCase().includes(q));
+        document.getElementById("indGrid").innerHTML = filtered.map(
           (i) => `
           <button class="ind-card ${state.indId === i.id ? "active" : ""}" data-ind="${i.id}" type="button">
             <div class="ind-ico">${i.ico}</div>
@@ -1222,27 +789,114 @@
         ).join("");
       }
 
-      function renderPlatformsAndGoals() {
-        document.getElementById("platChips").innerHTML = PLATFORMS.map(
-          (p) => `<button class="tactile-chip ${state.platId === p.id ? "active" : ""}" data-plat="${p.id}" type="button">${p.label}</button>`
+      function renderPlatformsGoalsTones() {
+        document.getElementById("platGrid").innerHTML = PLATFORMS.map(
+          (p) => `
+          <button class="plat-card ${state.platId === p.id ? "active" : ""}" data-plat="${p.id}" type="button">
+            <div class="plat-top"><span>${p.name}</span><span class="plat-tag">${p.tag}</span></div>
+            <div class="plat-sub">${p.rule}</div>
+          </button>`
         ).join("");
         document.getElementById("goalChips").innerHTML = GOALS.map(
           (g) => `<button class="tactile-chip goal ${state.goalId === g.id ? "active" : ""}" data-goal="${g.id}" type="button">${g.label}</button>`
         ).join("");
+        document.getElementById("toneChips").innerHTML = TONES.map(
+          (t) => `<button class="tactile-chip tone ${state.toneId === t.id ? "active" : ""}" data-tone="${t.id}" type="button">${t.label}</button>`
+        ).join("");
+      }
+
+      // Local Instant Copy Draft Generator (Zero API needed for beginners!)
+      function buildInstantDraft() {
+        const ind = INDUSTRIES.find((i) => i.id === state.indId);
+        const plat = PLATFORMS.find((p) => p.id === state.platId);
+        const goal = GOALS.find((g) => g.id === state.goalId);
+        const tone = TONES.find((t) => t.id === state.toneId);
+        const prod = inProduct.value.trim() || "你的核心产品/服务";
+        const aud = inAudience.value.trim() || "你的目标客户";
+        const pain = inPain.value.trim() || "客户最头疼的踩坑痛点";
+        const val = inValue.value.trim() || "你的核心差异化优势";
+        const picked = LAWS.filter((l) => state.laws.has(l.id));
+        const lawNames = picked.length ? picked.map((l) => `${l.id}${l.name}`).join(" + ") : "05反常识 + 08信息缺口";
+
+        const hook1 = `先等等。如果你也是${aud}，千万别再因为「${pain}」花冤枉钱了——其实换个思路，${val}。`;
+        const hook2 = `本来以为「${prod}」又是智商税，结果亲自试完才发现：以前${pain}，原来只是第一步就选错了。`;
+        const hook3 = `说实话，90% 的${aud}都在踩同一个坑：${pain}。今天直接公开一个省心方案：${val}。`;
+
+        let platformBlock = "";
+        if (plat.id === "xhs") {
+          platformBlock = `【📕 小红书爆款标题备选】
+1. 别再踩坑了！${prod}实测，直接避开 90% 雷区
+2. 奉劝所有${aud}：${val}
+3. 后悔没早知道！终于告别「${pain}」
+
+【正文首屏框架】
+${hook1}
+
+✅ 为什么大多数人会踩坑：${pain}
+✅ 亲测更稳的解决方案：${prod}（${val}）
+✅ 适合人群：${aud}
+
+👇 想要具体清单/避坑攻略的，评论区扣「1」我发你！
+#${ind.name.replace(/\s*\/\s*/g, " #")} #避坑指南 #干货分享`;
+        } else if (plat.id === "dy" || plat.id === "sph") {
+          platformBlock = `【🎬 ${plat.name} · 口播分镜草稿】
+[0-3s 停滑钩子] ${hook1}
+[4-15s 痛点共鸣] 说实话，很多${aud}都遇到过：${pain}，费钱又受累。
+[16-40s 核心反转] 但换了「${prod}」后完全不一样：${val}。
+[41-50s 结尾互动] 觉得这条干货有用的，先点收藏防走丢，评论区扣「攻略」直接拿完整方案！`;
+        } else if (plat.id === "yt" || plat.id === "bili") {
+          platformBlock = `【▶️ ${plat.name} · 策划包装】
+- 高 CTR 标题：我彻底测试了「${prod}」：${aud}如何告别${pain}？
+- 封面 4 字大字：【别再踩坑】 / 【实测真香】
+- 前 15 秒留人 Hook：${hook2} 今天这期视频不讲废话，直接给你看真实对比和落地方案：${val}。`;
+        } else if (plat.id === "x") {
+          platformBlock = `【𝕏 X / Twitter 首推（Thread 1/5）】
+${hook3}
+
+核心就一点：
+与其继续忍受「${pain}」，不如直接用「${prod}」——${val}。
+
+下面把完整拆解和避坑清单发出来 🧵👇`;
+        } else {
+          platformBlock = `【${plat.name} · 即用成稿】
+- 强吸引主标题：告别「${pain}」！专为${aud}打造的${prod}
+- 开场钩子：${hook1}
+- 核心价值主张：${val}
+- 行动召唤（CTA）：现在留言或私信「了解」，获取一对一专属方案与避坑清单。`;
+        }
+
+        return `========================================
+✨ HookCraft 一键直出文案初稿（可直接修改发布）
+========================================
+📌 行业：${ind.name} ｜ 渠道：${plat.name} ｜ 语气：${tone.label}
+🧠 已装配法则：${lawNames}
+
+【一、一句话产品定位】
+专为「${aud}」打造的「${prod}」——帮他们彻底告别「${pain}」，实现「${val}」。
+
+【二、3 个即用爆款开头（不同心理学切入）】
+▶ 版本 A（打断+反常识）：${hook1}
+▶ 版本 B（预测误差反转）：${hook2}
+▶ 版本 C（真相+数字痛点）：${hook3}
+
+【三、${plat.name}专属排版成稿】
+${platformBlock}
+
+💡 提示：切换到上方「⚡ AI 深度指令」复制给 DeepSeek/ChatGPT，可基于这份框架再深度扩写 5 个更细腻的版本！`;
       }
 
       function buildPrompt() {
         const ind = INDUSTRIES.find((i) => i.id === state.indId);
         const plat = PLATFORMS.find((p) => p.id === state.platId);
         const goal = GOALS.find((g) => g.id === state.goalId);
+        const tone = TONES.find((t) => t.id === state.toneId);
         const picked = LAWS.filter((l) => state.laws.has(l.id));
-        const lawLines =
-          picked.length > 0
-            ? picked.map((l) => `- ${l.id} ${l.name}：${l.desc}`).join("\n")
-            : "- 自动从 20 条心理学法则中组合最有效的 3 条";
+        const lawLines = picked.length
+          ? picked.map((l) => `- ${l.id} ${l.name}：${l.desc}`).join("\n")
+          : "- 自动从 20 条心理学法则中组合最有效的 3 条";
 
         return `你是一位商业产品定位专家 + 传播心理学爆款教练（HookCraft Studio）。
-请基于以下【行业产品定义卡】，完成一次从定位重构到爆款孵化的完整输出：
+请基于以下【行业产品定义卡】，为我生成高转化爆款内容：
 
 【行业赛道】${ind.name}
 【产品/服务】${inProduct.value.trim() || "（请填写你的产品）"}
@@ -1250,49 +904,51 @@
 【核心痛点】${inPain.value.trim() || "（请填写客户痛点）"}
 【核心卖点】${inValue.value.trim() || "（请填写核心卖点）"}
 
-【发布平台】${plat.label}（${plat.rule}）
+【发布平台】${plat.name}（平台规范：${plat.rule}）
 【商业目标】${goal.label}（${goal.desc}）
+【语气人设】${tone.label}（${tone.style}）
 
 【已挂载心理学法则】
 ${lawLines}
 
-【请按 4 个模块交付】
+【请按 4 个模块输出】
 1. 一句话产品重构定位（3 秒听懂为什么买你）；
 2. 3 个高转化场景卖点（把功能翻译成痛点收益）；
-3. 5 个不同切入角度的爆款开头（严格结合上方心理学法则、标注所用原理、去 AI 味、未提供数字用 [具体数字] 占位）；
-4. 1 个高互动结尾 CTA（评论区钩子 / 引导收藏或留资）。`;
+3. 5 个严格符合「${plat.name}」规范的爆款开头与正文骨架（标注所用法则、彻底去 AI 味、未提供数字用 [具体数字] 占位）；
+4. 1 个高互动结尾 CTA（评论区钩子 / 引导收藏转发或留资）。`;
       }
 
       function renderConsole() {
         const picked = LAWS.filter((l) => state.laws.has(l.id));
         document.getElementById("islandCount").textContent = `${picked.length} 条法则`;
-        document.getElementById("slotTray").innerHTML =
-          picked.length > 0
-            ? picked.map((l) => `<span class="slot-pill" data-rem="${l.id}">${l.id} ${l.name} ×</span>`).join("")
-            : `<span style="font-size:12px;color:#76798c;">点击下方卡片挂载心理学法则，或点「🎲 摇一摇」</span>`;
-        document.getElementById("codeBox").textContent = buildPrompt();
+        document.getElementById("slotTray").innerHTML = picked.length
+          ? picked.map((l) => `<span class="slot-pill" data-rem="${l.id}">${l.id} ${l.name} ×</span>`).join("")
+          : `<span style="font-size:12px;color:#76798c;">点击下方卡片挂载法则，或点「🎲 摇 3 条法则」</span>`;
+        const isDraft = state.outMode === "draft";
+        document.getElementById("outThumb").style.transform = isDraft ? "translateX(0)" : "translateX(100%)";
+        document.querySelectorAll(".out-tab").forEach((t) => t.classList.toggle("active", t.dataset.mode === state.outMode));
+        document.getElementById("codeBox").textContent = isDraft ? buildInstantDraft() : buildPrompt();
+        document.getElementById("copyMainBtn").textContent = isDraft ? "📋 复制当前直出文案" : "⚡ 复制 AI 深度指令";
+        document.getElementById("islandCopy").textContent = isDraft ? "📋 复制文案" : "⚡ 复制指令";
       }
 
       function renderDeck() {
         const list = LAWS.filter((l) => state.cat === "all" || l.cat === state.cat);
-        document.getElementById("deckGrid").innerHTML = list
-          .map((l) => {
-            const on = state.laws.has(l.id);
-            return `
-              <article class="law-card c-${l.cat} ${on ? "selected" : ""}" data-law="${l.id}">
-                <div class="law-top">
-                  <span class="law-num">${l.id}</span>
-                  <span class="law-toggle">${on ? "✓" : "+"}</span>
-                </div>
-                <div class="law-name">${l.name}</div>
-                <div class="law-desc">${l.desc}</div>
-                <div class="law-ex">${l.ex}</div>
-              </article>`;
-          })
-          .join("");
+        document.getElementById("deckGrid").innerHTML = list.map((l) => {
+          const on = state.laws.has(l.id);
+          return `
+            <article class="law-card c-${l.cat} ${on ? "selected" : ""}" data-law="${l.id}">
+              <div class="law-top">
+                <span class="law-num">${l.id}</span>
+                <span class="law-toggle">${on ? "✓" : "+"}</span>
+              </div>
+              <div class="law-name">${l.name}</div>
+              <div class="law-desc">${l.desc}</div>
+              <div class="law-ex">${l.ex}</div>
+            </article>`;
+        }).join("");
       }
 
-      // Slot-machine animated shuffle
       function runSlotShuffle(ev) {
         let ticks = 0;
         const timer = setInterval(() => {
@@ -1310,11 +966,11 @@ ${lawLines}
             playTick(880, 0.07, "sine");
             if (ev && ev.clientX) burst(ev.clientX, ev.clientY);
           }
-        }, 70);
+        }, 68);
       }
 
       async function doCopy(btnEl, ev) {
-        const txt = buildPrompt();
+        const txt = state.outMode === "draft" ? buildInstantDraft() : buildPrompt();
         try {
           await navigator.clipboard.writeText(txt);
         } catch {
@@ -1328,88 +984,123 @@ ${lawLines}
         playTick(760, 0.08, "sine");
         if (ev && ev.clientX) burst(ev.clientX, ev.clientY);
         const orig = btnEl.textContent;
-        btnEl.textContent = "✓ 已复制！直接粘贴给 AI";
+        btnEl.textContent = "✓ 已复制成功！";
         btnEl.classList.add("copied");
         setTimeout(() => {
           btnEl.textContent = orig;
           btnEl.classList.remove("copied");
-        }, 1800);
+        }, 1700);
       }
 
-      // 3D Tilt + Spotlight hover on 20 Law Cards
+      function exportMarkdown(ev) {
+        const ind = INDUSTRIES.find((i) => i.id === state.indId);
+        const plat = PLATFORMS.find((p) => p.id === state.platId);
+        const md = `# HookCraft 爆款孵化交付包 · ${ind.name}（${plat.name}）
+
+> 由 HookCraft Studio 自动导出 · https://zhanglitai007-lang.github.io/hookcraft-skill/
+
+---
+
+## 一、一键直出文案初稿
+
+\`\`\`markdown
+${buildInstantDraft()}
+\`\`\`
+
+---
+
+## 二、专属 AI 深度润色指令（可直接发给 DeepSeek / ChatGPT / Gemini）
+
+\`\`\`text
+${buildPrompt()}
+\`\`\`
+`;
+        const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `HookCraft-${ind.id}-${plat.id}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        playTick(820, 0.08, "sine");
+        if (ev && ev.clientX) burst(ev.clientX, ev.clientY);
+      }
+
+      // 3D Tilt + Spotlight
       const deckGrid = document.getElementById("deckGrid");
       deckGrid.addEventListener("mousemove", (e) => {
         const card = e.target.closest(".law-card");
         if (!card) return;
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-        const rx = ((y / rect.height) - 0.5) * -8;
-        const ry = ((x / rect.width) - 0.5) * 8;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
       });
-
       deckGrid.addEventListener("mouseout", (e) => {
         const card = e.target.closest(".law-card");
         if (card) card.style.transform = "";
       });
-
       deckGrid.addEventListener("click", (e) => {
         const card = e.target.closest(".law-card");
         if (!card) return;
         const id = card.dataset.law;
-        if (state.laws.has(id)) {
-          state.laws.delete(id);
-          playTick(360, 0.03);
-        } else {
-          state.laws.add(id);
-          playTick(680, 0.045);
-        }
+        if (state.laws.has(id)) { state.laws.delete(id); playTick(360, 0.03); }
+        else { state.laws.add(id); playTick(680, 0.04); }
         renderDeck();
         renderConsole();
       });
 
-      // Stepper & Navigation
+      // Events
       document.getElementById("stepperTrack").addEventListener("click", (e) => {
         const tab = e.target.closest(".step-tab");
         if (tab) goStep(Number(tab.dataset.step));
       });
-      document.querySelectorAll("[data-go]").forEach((b) =>
-        b.addEventListener("click", () => goStep(Number(b.dataset.go)))
-      );
-
+      document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => goStep(Number(b.dataset.go))));
+      document.getElementById("indSearch").addEventListener("input", (e) => { state.indSearch = e.target.value; renderIndustries(); });
       document.getElementById("indGrid").addEventListener("click", (e) => {
         const c = e.target.closest("[data-ind]");
         if (!c) return;
         playTick(620, 0.04);
         applyIndustry(INDUSTRIES.find((i) => i.id === c.dataset.ind));
       });
-
-      document.getElementById("platChips").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-plat]");
-        if (!b) return;
+      document.getElementById("platGrid").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-plat]");
+        if (!c) return;
         playTick(540, 0.03);
-        state.platId = b.dataset.plat;
-        renderPlatformsAndGoals();
+        state.platId = c.dataset.plat;
+        renderPlatformsGoalsTones();
         renderConsole();
       });
-
       document.getElementById("goalChips").addEventListener("click", (e) => {
         const b = e.target.closest("[data-goal]");
         if (!b) return;
         playTick(700, 0.05);
         state.goalId = b.dataset.goal;
-        const g = GOALS.find((x) => x.id === state.goalId);
-        state.laws = new Set(g.rec);
-        renderPlatformsAndGoals();
+        state.laws = new Set(GOALS.find((x) => x.id === state.goalId).rec);
+        renderPlatformsGoalsTones();
         renderDeck();
         renderConsole();
       });
-
+      document.getElementById("toneChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-tone]");
+        if (!b) return;
+        playTick(580, 0.03);
+        state.toneId = b.dataset.tone;
+        renderPlatformsGoalsTones();
+        renderConsole();
+      });
+      document.getElementById("outSwitch").addEventListener("click", (e) => {
+        const t = e.target.closest(".out-tab");
+        if (!t) return;
+        playTick(600, 0.035);
+        state.outMode = t.dataset.mode;
+        renderConsole();
+      });
       [inProduct, inAudience, inPain, inValue].forEach((el) => el.addEventListener("input", renderConsole));
-
       document.getElementById("slotTray").addEventListener("click", (e) => {
         const pill = e.target.closest("[data-rem]");
         if (!pill) return;
@@ -1418,7 +1109,6 @@ ${lawLines}
         renderDeck();
         renderConsole();
       });
-
       document.getElementById("segFilter").addEventListener("click", (e) => {
         const b = e.target.closest(".seg-btn");
         if (!b) return;
@@ -1430,20 +1120,13 @@ ${lawLines}
       });
 
       document.getElementById("shuffleBtn").addEventListener("click", runSlotShuffle);
-      document.getElementById("paneShuffleBtn").addEventListener("click", runSlotShuffle);
       document.getElementById("islandRoll").addEventListener("click", runSlotShuffle);
-
-      const copyBtn = document.getElementById("copyBtn");
-      copyBtn.addEventListener("click", (e) => doCopy(copyBtn, e));
-      document.getElementById("paneCopyBtn").addEventListener("click", (e) => doCopy(copyBtn, e));
+      document.getElementById("copyMainBtn").addEventListener("click", (e) => doCopy(document.getElementById("copyMainBtn"), e));
       document.getElementById("islandCopy").addEventListener("click", (e) => doCopy(document.getElementById("islandCopy"), e));
+      document.getElementById("exportBtn").addEventListener("click", exportMarkdown);
+      document.getElementById("paneExportBtn").addEventListener("click", exportMarkdown);
+      document.getElementById("islandExport").addEventListener("click", exportMarkdown);
 
-      document.getElementById("scrollDeckBtn").addEventListener("click", () => {
-        playTick(520, 0.03);
-        document.getElementById("deckSection").scrollIntoView({ behavior: "smooth" });
-      });
-
-      // Theme & Sound & SOP Modal
       const themeBtn = document.getElementById("themeBtn");
       themeBtn.addEventListener("click", () => {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -1451,14 +1134,12 @@ ${lawLines}
         themeBtn.textContent = isDark ? "🌙 深色" : "☀️ 浅色";
         playTick(isDark ? 640 : 440, 0.04);
       });
-
       const soundBtn = document.getElementById("soundBtn");
       soundBtn.addEventListener("click", () => {
         soundOn = !soundOn;
         soundBtn.textContent = soundOn ? "🔊 音效开" : "🔇 静音";
         if (soundOn) playTick(600, 0.04);
       });
-
       const sopModal = document.getElementById("sopModal");
       document.getElementById("openSopBtn").addEventListener("click", () => { playTick(580, 0.03); sopModal.classList.add("open"); });
       document.getElementById("closeSopBtn").addEventListener("click", () => sopModal.classList.remove("open"));
@@ -1466,8 +1147,8 @@ ${lawLines}
       sopModal.addEventListener("click", (e) => { if (e.target === sopModal) sopModal.classList.remove("open"); });
 
       // Init
-      applyIndustry(INDUSTRIES[0]);
-      renderPlatformsAndGoals();
+      applyIndustry(INDUSTRIES[1]); // Default to 旅游/酒店/门票 to showcase immediately
+      renderPlatformsGoalsTones();
       renderDeck();
       renderConsole();
     </script>
