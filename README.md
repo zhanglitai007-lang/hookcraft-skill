@@ -8,7 +8,7 @@
 [![Agent Skill Standard](https://img.shields.io/badge/Agent%20Skill-Open%20Standard-E5484D.svg)](SKILL.md)
 [![Works With](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20CLI-2563EB.svg)](#快速安装到你的-ai-agent)
 
-[English README](README.en.md) · [核心 Skill 文件](SKILL.md) · [零门槛通用 Prompt](prompts/universal-prompt.md) · [实战对比案例](examples/before-after.md)
+[✨ 在线交互式卡片墙](https://zhanglitai007-lang.github.io/hookcraft-skill/) · [English README](README.en.md) · [核心 Skill 文件](SKILL.md) · [零门槛通用 Prompt](prompts/universal-prompt.md) · [实战对比案例](examples/before-after.md)
 
 ---
 
