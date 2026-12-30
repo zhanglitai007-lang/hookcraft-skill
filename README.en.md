@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skill Standard](https://img.shields.io/badge/Agent%20Skill-Open%20Standard-E5484D.svg)](SKILL.md)
 
-[中文文档](README.md) · [SKILL.md](SKILL.md) · [Universal Prompt](prompts/universal-prompt.md) · [Before/After Examples](examples/before-after.md)
+[✨ Live Interactive Card Wall](https://zhanglitai007-lang.github.io/hookcraft-skill/) · [中文文档](README.md) · [SKILL.md](SKILL.md) · [Universal Prompt](prompts/universal-prompt.md) · [Before/After Examples](examples/before-after.md)
 
 ---
 
