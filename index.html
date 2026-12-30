@@ -331,7 +331,13 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+        max-height: 336px;
+        overflow-y: auto;
+        padding-right: 4px;
       }
+
+      .ind-grid::-webkit-scrollbar { width: 5px; }
+      .ind-grid::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 999px; }
 
       @media (max-width: 560px) {
         .ind-grid { grid-template-columns: 1fr; }
@@ -899,8 +905,8 @@
           <!-- Pane 1: Industry -->
           <div class="step-pane active" data-pane="0">
             <div class="pane-head">
-              <div class="pane-title">选择你的行业赛道</div>
-              <span class="pane-hint">点击自动填入小白范例</span>
+              <div class="pane-title">选择你的行业赛道（16 大赛道）</div>
+              <span class="pane-hint">点击自动填入小白范例 · 可滚动</span>
             </div>
             <div class="ind-grid" id="indGrid"></div>
             <div class="pane-footer">
@@ -1111,8 +1117,16 @@
 
       const INDUSTRIES = [
         { id: "ai_tech", ico: "🤖", name: "AI / 效率工具", meta: "SaaS · 插件 · 工作流", product: "AI 自动剪辑与口播提效工作流", audience: "想做短视频但没时间剪辑的自媒体人、个体创业者", pain: "拍完一条 2 分钟视频剪辑要花 4 小时，做着做着就断更", value: "输入文案 10 分钟自动生成配音、字幕与分镜，实测效率提升 5 倍" },
+        { id: "travel", ico: "✈️", name: "旅游 / 酒店 / 门票", meta: "景区 · 民宿 · 亲子游", product: "江浙沪周末高颜值温泉民宿 + 景区免排队通票", audience: "周末想带娃或情侣出游、怕踩雷又懒得做攻略的城市白领", pain: "照网红图订的酒店货不对板，去景区排队 2 小时玩 10 分钟，花冤枉钱受累", value: "实拍无滤镜踩点验证，含早晚双餐+VIP 快速通道门票，人均不到 399 住进风景里" },
         { id: "beauty", ico: "✨", name: "美妆 / 个护", meta: "护肤 · 彩妆 · 功效品", product: "敏感肌精简修护精华液", audience: "换季泛红起皮、涂什么都刺痛的 22-35 岁女生", pain: "买了一堆大牌护肤品层层叠加，皮肤屏障反而越来越薄", value: "0 香精 0 酒精极简配方，1 瓶替代水乳精华，实测 7 天退红稳态" },
         { id: "food", ico: "🥗", name: "餐饮 / 大健康", meta: "轻食 · 控糖 · 滋补", product: "低 GI 控糖代餐轻食盒", audience: "久坐不动、饭后犯困又管不住嘴的上班族", pain: "吃水煮菜坚持不到 3 天就暴食反弹，点外卖又油腻发胖", value: "3 分钟开袋即食，高蛋白饱腹 5 小时，热量不到普通外卖一半" },
+        { id: "home_deco", ico: "🏠", name: "房产 / 装修 / 家居", meta: "翻新 · 定制 · 租房避坑", product: "二手老房 15 天局部厨卫快装方案", audience: "预算有限、不想大拆大改又受不了老破小厨卫的刚需业主", pain: "找传统装修公司动辄工期 3 个月、增项翻倍，住得糟心又怕被坑", value: "一口价合同零增项，15 天标准化焕新，拎包入住环保即住" },
+        { id: "auto", ico: "🚗", name: "汽车 / 测评 / 车后", meta: "新能源 · 二手车 · 养护", product: "新能源车主全车隐形车衣 + 二手车独立检测", audience: "刚提新车怕剐蹭，或想买二手车怕买到事故水泡车的车主", pain: "4S 店报价虚高一倍，二手车商套路深，小白根本看不出调表翻新", value: "268 项专业漆面与三电检测出报告，源头直贴质保 10 年，省下 40% 冤枉钱" },
+        { id: "law_fin", ico: "⚖️", name: "法律 / 财税 / 保险", meta: "普法 · 节税 · 家庭保障", product: "中小微企业合同审查与合规节税顾问", audience: "年流水百万以上、不懂法务财税的小微企业老板与个体户", pain: "签了坑人合同货款要不回来，糊里糊涂多交冤枉税还埋下稽查隐患", value: "10 年资深律师+注册会计师联合把关，1 次梳理堵住 90% 经营风险" },
+        { id: "agri", ico: "🌾", name: "农特产 / 产地直发", meta: "鲜果 · 茶叶 · 原产地", product: "云南高海拔树熟冰糖心苹果（产地现摘直发）", audience: "给家里老人孩子买水果、讨厌催熟打蜡冷库果的家庭主妇", pain: "超市买的高价水果看着光鲜却干柴没味，不知道放了几个月冷库", value: "凌晨果园现摘不打蜡不泡药，坏果包赔，顺丰 48 小时直达餐桌" },
+        { id: "pet_baby", ico: "🐾", name: "宠物 / 母婴 / 亲子", meta: "养宠 · 育儿 · 遛娃好物", product: "0 谷物高肉低敏烘焙猫粮", audience: "操心主子软便掉毛、成分党精养的 90/00 后铲屎官", pain: "大牌膨化粮油腻黑下巴，网红粮配料表虚标，换一次粮拉肚子一周", value: "88% 鲜肉低温烘焙不喷油，每批附第三方质检报告，实测 14 天便便成型" },
+        { id: "health_med", ico: "🏥", name: "口腔 / 养生 / 康养", meta: "正畸 · 体检 · 中医调理", product: "数字化隐形矫正方案（免费 3D 口扫预测）", audience: "在意露齿笑、怕钢牙磨嘴又担心乱收费的职场年轻人", pain: "去诊所拍完片被各种推销焦虑，报价从一万到五万完全看不懂", value: "3 分钟 3D 口扫先看矫正后效果，透明一口价无隐形消费，周末可约" },
+        { id: "home_srv", ico: "🧹", name: "家政 / 收纳 / 维修", meta: "清洗 · 整理 · 同城上门", product: "全屋高温蒸汽空调油烟机深度拆洗", audience: "没时间打扫、家里有娃有老人注重空气卫生的同城家庭", pain: "空调吹出霉味、油烟机滴油，路边游击队洗不干净还乱加维修费", value: "140°C 高温除菌率 99%，全程明码标价不推销，洗完像换了台新机器" },
         { id: "edu", ico: "📚", name: "知识付费 / IP", meta: "课程 · 社群 · 咨询", product: "零基础 AI 副业实战营", audience: "想下班增加副业收入但完全不懂代码的普通职场人", pain: "收藏了几百个免费教程从没打开，听完大课还是不知道怎么变现", value: "手把手带跑 3 个真实可收款小项目，21 天跑通第一笔副业闭环" },
         { id: "b2b", ico: "💼", name: "SaaS / 企业服务", meta: "B2B · CRM · 降本增效", product: "自动化客户线索跟进 CRM", audience: "10-50 人中小企业的销售总监与老板", pain: "花大价钱买来的线索销售忘跟进、离职带走，流失率超 60%", value: "线索自动分配+超时预警+话术辅助，上线 30 天成交转化提升 38%" },
         { id: "local", ico: "🏪", name: "实体门店 / 本地生活", meta: "理疗 · 餐饮 · 体验馆", product: "社区肩颈筋膜深度放松馆", audience: "长期低头看电脑、肩颈僵硬失眠的周边白领", pain: "去普通按摩店按完只爽 1 小时，还一直被推销办高价年卡", value: "全程无推销不办卡，45 分钟精准松解斜方肌，按完当晚睡得香" },
