@@ -3,25 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HookCraft Studio Pro — 全行业爆款孵化与一键出稿工作台</title>
+    <title>HookCraft Studio — 全行业爆款孵化与一键出稿工作台</title>
     <meta
       name="description"
-      content="16 大行业范例 × 10 大平台规范 × 20 条心理学钩子法则：支持一键直出平台文案草稿、一键复制 AI 提示词、一键导出完整 .md 交付文档。"
+      content="16 大行业范例 × 10 大内容平台 × 20 条心理学钩子法则：按法则与语气实时生成爆款文案初稿，支持一键跳转 AI 润色与导出 .md 文档。"
+    />
+    <meta property="og:title" content="HookCraft Studio — 全行业爆款孵化工作台" />
+    <meta property="og:description" content="小白 1 分钟上手：选行业、定产品、选平台，挂载 20 条心理学法则一键生成爆款文案与 AI 指令。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zhanglitai007-lang.github.io/hookcraft-skill/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff4d5a'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'>🪝</text></svg>"
     />
     <style>
       :root {
         --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         --smooth: cubic-bezier(0.22, 1, 0.36, 1);
         --bg: #08090d;
-        --bg-elev: rgba(20, 21, 29, 0.82);
+        --bg-elev: rgba(20, 21, 29, 0.84);
         --bg-solid: #14151e;
         --bg-soft: rgba(255, 255, 255, 0.048);
-        --bg-soft-hi: rgba(255, 255, 255, 0.085);
+        --bg-soft-hi: rgba(255, 255, 255, 0.09);
         --ink-1: #f8f9fb;
         --ink-2: #aeb2c2;
-        --ink-3: #6f7386;
-        --border: rgba(255, 255, 255, 0.085);
-        --border-hi: rgba(255, 255, 255, 0.18);
+        --ink-3: #717589;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hi: rgba(255, 255, 255, 0.2);
         --accent: #ff4d5a;
         --accent-2: #ff7b54;
         --accent-glow: rgba(255, 77, 90, 0.24);
@@ -29,14 +38,13 @@
         --blue-glow: rgba(79, 140, 255, 0.22);
         --teal: #14d9b5;
         --teal-glow: rgba(20, 217, 181, 0.2);
-        --gold: #fbbf24;
         --spot-color: rgba(255, 255, 255, 0.11);
-        --shadow-xl: 0 28px 72px rgba(0, 0, 0, 0.52);
+        --shadow-xl: 0 26px 68px rgba(0, 0, 0, 0.5);
       }
 
       [data-theme="light"] {
         --bg: #f6f5f1;
-        --bg-elev: rgba(255, 255, 255, 0.88);
+        --bg-elev: rgba(255, 255, 255, 0.9);
         --bg-solid: #ffffff;
         --bg-soft: rgba(24, 24, 27, 0.04);
         --bg-soft-hi: rgba(24, 24, 27, 0.075);
@@ -58,26 +66,29 @@
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
 
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
       body {
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Inter", sans-serif;
         background: var(--bg);
         color: var(--ink-1);
         min-height: 100vh;
-        overflow-x: hidden;
-        padding-bottom: 132px;
+        padding-bottom: 120px;
         transition: background 0.35s var(--smooth), color 0.35s var(--smooth);
         -webkit-font-smoothing: antialiased;
       }
 
-      /* Ambient Mesh */
       .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-      .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.42; animation: drift 20s ease-in-out infinite alternate; }
-      .orb-1 { width: 520px; height: 520px; background: var(--accent-glow); top: -200px; left: -120px; }
-      .orb-2 { width: 480px; height: 480px; background: var(--blue-glow); top: 8%; right: -150px; animation-delay: -7s; }
-      .orb-3 { width: 420px; height: 420px; background: var(--teal-glow); bottom: -180px; left: 32%; animation-delay: -12s; }
+      .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.4; animation: drift 20s ease-in-out infinite alternate; }
+      .orb-1 { width: 480px; height: 480px; background: var(--accent-glow); top: -180px; left: -120px; }
+      .orb-2 { width: 440px; height: 440px; background: var(--blue-glow); top: 8%; right: -150px; animation-delay: -7s; }
+      .orb-3 { width: 400px; height: 400px; background: var(--teal-glow); bottom: -160px; left: 30%; animation-delay: -12s; }
       @keyframes drift {
         0% { transform: translate3d(0, 0, 0) scale(1); }
-        100% { transform: translate3d(38px, 26px, 0) scale(1.1); }
+        100% { transform: translate3d(34px, 24px, 0) scale(1.08); }
       }
 
       .grid-bg {
@@ -87,91 +98,92 @@
         mask-image: radial-gradient(circle at 50% 20%, black 22%, transparent 82%);
       }
 
-      .wrap { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 20px 22px 0; }
+      .wrap { position: relative; z-index: 2; max-width: 1280px; width: 100%; margin: 0 auto; padding: 18px 20px 0; }
 
       /* Floating Top Nav */
       .topbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        padding: 10px 16px; border-radius: 999px;
-        background: var(--bg-elev); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
-        border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        margin-bottom: 28px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 14px; border-radius: 22px;
+        background: var(--bg-elev); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+        margin-bottom: 24px; flex-wrap: wrap;
       }
 
-      .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 15px; letter-spacing: -0.015em; }
+      .brand { display: flex; align-items: center; gap: 9px; font-weight: 850; font-size: 15px; letter-spacing: -0.015em; }
       .brand-logo {
-        width: 32px; height: 32px; border-radius: 10px;
+        width: 30px; height: 30px; border-radius: 9px;
         background: linear-gradient(135deg, var(--accent), var(--accent-2));
-        display: flex; align-items: center; justify-content: center; font-size: 16px;
-        box-shadow: 0 6px 18px var(--accent-glow);
+        display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+        box-shadow: 0 5px 16px var(--accent-glow);
       }
       .brand-pill {
         font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-        background: var(--bg-soft-hi); color: var(--ink-2); border: 1px solid var(--border);
+        background: var(--bg-soft-hi); color: var(--ink-2); border: 1px solid var(--border); white-space: nowrap;
       }
 
-      .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
       .icon-btn {
         display: inline-flex; align-items: center; gap: 5px;
-        padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+        padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
         background: var(--bg-soft); color: var(--ink-1); border: 1px solid var(--border);
-        cursor: pointer; text-decoration: none;
-        transition: transform 0.24s var(--spring), background 0.2s, border-color 0.2s;
+        cursor: pointer; text-decoration: none; white-space: nowrap;
+        transition: transform 0.22s var(--spring), background 0.2s, border-color 0.2s;
       }
-      .icon-btn:hover { transform: translateY(-1.5px); border-color: var(--border-hi); background: var(--bg-soft-hi); }
+      .icon-btn:hover { transform: translateY(-1px); border-color: var(--border-hi); background: var(--bg-soft-hi); }
       .icon-btn:active { transform: scale(0.95); }
 
       /* Hero */
-      .hero { text-align: center; max-width: 920px; margin: 0 auto 26px; }
+      .hero { text-align: center; max-width: 820px; margin: 0 auto 24px; }
       .hero-pill {
-        display: inline-flex; align-items: center; gap: 8px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
         font-size: 12px; font-weight: 700; color: var(--ink-2);
         background: var(--bg-elev); border: 1px solid var(--border);
-        padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+        padding: 5px 13px; border-radius: 999px; margin-bottom: 13px; max-width: 100%;
       }
-      .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); animation: pulse 2s infinite; }
-      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.6; } }
+      .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); flex-shrink: 0; animation: pulse 2s infinite; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
 
-      h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; }
+      h1 { font-size: clamp(24px, 4vw, 44px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.18; }
       .grad-text { background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 48%, var(--blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .hero-sub { margin-top: 10px; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+      .hero-sub { margin: 10px auto 0; max-width: 660px; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
 
-      /* Main Workbench Split */
-      .studio-shell { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; align-items: start; margin-bottom: 42px; }
-      @media (max-width: 1020px) { .studio-shell { grid-template-columns: 1fr; } }
+      /* Main Workbench Split — CRITICAL: min-width: 0 prevents grid blowout on 390px mobile */
+      .studio-shell { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 18px; align-items: start; margin-bottom: 38px; }
+      @media (max-width: 980px) { .studio-shell { grid-template-columns: minmax(0, 1fr); } }
 
       .glass-panel {
-        background: var(--bg-elev); backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
-        border: 1px solid var(--border); border-radius: 26px; padding: 22px; box-shadow: var(--shadow-xl);
+        min-width: 0; width: 100%;
+        background: var(--bg-elev); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow-xl);
       }
 
       /* Spring Sliding Stepper */
       .stepper-track {
-        position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
-        background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 4px; margin-bottom: 20px;
+        position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 18px;
       }
       .stepper-thumb {
         position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(25% - 2px);
-        background: var(--ink-1); border-radius: 11px; transition: transform 0.4s var(--spring); z-index: 0;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        background: var(--ink-1); border-radius: 10px; transition: transform 0.38s var(--spring); z-index: 0;
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
       }
       .step-tab {
         position: relative; z-index: 1; border: none; background: transparent; color: var(--ink-2);
-        font-size: 13px; font-weight: 800; padding: 9px 6px; cursor: pointer; border-radius: 11px; transition: color 0.22s;
+        font-size: 12.5px; font-weight: 800; padding: 9px 4px; cursor: pointer; border-radius: 10px;
+        transition: color 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .step-tab.active { color: var(--bg); }
 
-      .step-pane { display: none; animation: paneIn 0.34s var(--spring); }
+      .step-pane { display: none; animation: paneIn 0.32s var(--spring); }
       .step-pane.active { display: block; }
-      @keyframes paneIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes paneIn { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-      .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-      .pane-title { font-size: 18px; font-weight: 850; letter-spacing: -0.015em; }
+      .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+      .pane-title { font-size: 17px; font-weight: 850; letter-spacing: -0.015em; }
       .pane-hint { font-size: 12px; color: var(--ink-3); font-weight: 600; }
 
-      /* Mini Search inside Step 1 */
       .mini-search {
-        width: 100%; padding: 9px 13px; border-radius: 12px; margin-bottom: 12px;
+        width: 100%; padding: 9px 12px; border-radius: 12px; margin-bottom: 11px;
         border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-1);
         font-size: 13px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
       }
@@ -180,226 +192,269 @@
       /* Industry Grid */
       .ind-grid {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
-        max-height: 316px; overflow-y: auto; padding-right: 4px;
+        max-height: 310px; overflow-y: auto; padding-right: 3px;
       }
-      .ind-grid::-webkit-scrollbar { width: 5px; }
+      .ind-grid::-webkit-scrollbar { width: 4px; }
       .ind-grid::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 999px; }
-      @media (max-width: 560px) { .ind-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .ind-grid { grid-template-columns: minmax(0, 1fr); max-height: 280px; } }
 
       .ind-card {
-        display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-radius: 16px;
+        min-width: 0; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 15px;
         background: var(--bg-soft); border: 1.5px solid var(--border); cursor: pointer; text-align: left; color: var(--ink-1);
-        transition: transform 0.25s var(--spring), border-color 0.2s, background 0.2s, box-shadow 0.22s;
+        transition: transform 0.24s var(--spring), border-color 0.2s, background 0.2s;
       }
-      .ind-card:hover { transform: translateY(-1.5px); border-color: var(--border-hi); }
-      .ind-card:active { transform: scale(0.96); }
-      .ind-card.active { border-color: var(--accent); background: var(--accent-glow); box-shadow: 0 8px 22px var(--accent-glow); }
+      .ind-card:hover { transform: translateY(-1px); border-color: var(--border-hi); }
+      .ind-card:active { transform: scale(0.97); }
+      .ind-card.active { border-color: var(--accent); background: var(--accent-glow); box-shadow: 0 6px 20px var(--accent-glow); }
 
       .ind-ico {
-        width: 36px; height: 36px; border-radius: 11px; background: var(--bg-solid); border: 1px solid var(--border);
-        display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+        width: 34px; height: 34px; border-radius: 10px; background: var(--bg-solid); border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
       }
-      .ind-name { font-size: 13.8px; font-weight: 800; }
-      .ind-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 1px; }
+      .ind-name { font-size: 13.5px; font-weight: 800; }
+      .ind-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-      /* Inputs */
-      .field-stack { display: flex; flex-direction: column; gap: 12px; }
-      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-      @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+      /* Product Form + Validation + Good/Bad Hint */
+      .status-pill {
+        font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+        background: var(--teal-glow); color: var(--teal);
+      }
+      .status-pill.warn { background: var(--accent-glow); color: var(--accent); }
+
+      .good-bad-tip {
+        font-size: 12px; color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--border);
+        border-radius: 12px; padding: 9px 12px; margin-bottom: 12px; line-height: 1.5;
+      }
+      .good-bad-tip .bad { color: var(--accent); font-weight: 700; }
+      .good-bad-tip .good { color: var(--teal); font-weight: 700; }
+
+      .field-stack { display: flex; flex-direction: column; gap: 11px; }
+      .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      @media (max-width: 600px) { .field-row { grid-template-columns: minmax(0, 1fr); } }
       .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
       .field input, .field textarea {
-        width: 100%; padding: 11px 13px; border-radius: 13px; border: 1.5px solid var(--border);
+        width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
         background: var(--bg-soft); color: var(--ink-1); font-size: 13.5px; font-family: inherit; outline: none;
         transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
       }
       .field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--bg-solid); }
-      .field textarea { min-height: 74px; resize: vertical; }
+      .field textarea { min-height: 70px; resize: vertical; }
 
       /* 10 Platform Bento Grid */
       .plat-grid {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
-        max-height: 235px; overflow-y: auto; padding-right: 4px;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px;
+        max-height: 230px; overflow-y: auto; padding-right: 3px;
       }
-      .plat-grid::-webkit-scrollbar { width: 5px; }
+      .plat-grid::-webkit-scrollbar { width: 4px; }
       .plat-grid::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 999px; }
-      @media (max-width: 560px) { .plat-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .plat-grid { grid-template-columns: minmax(0, 1fr); } }
 
       .plat-card {
-        display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 14px;
+        min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 10px 11px; border-radius: 13px;
         background: var(--bg-soft); border: 1.5px solid var(--border); cursor: pointer; text-align: left; color: var(--ink-1);
-        transition: transform 0.22s var(--spring), all 0.18s;
+        transition: transform 0.2s var(--spring), all 0.16s;
       }
-      .plat-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
-      .plat-card:active { transform: scale(0.96); }
-      .plat-card.active { background: var(--blue-glow); border-color: var(--blue); box-shadow: 0 6px 18px var(--blue-glow); }
-      .plat-top { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 800; }
-      .plat-tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--bg-soft-hi); color: var(--ink-2); }
+      .plat-card:hover { border-color: var(--border-hi); }
+      .plat-card.active { background: var(--blue-glow); border-color: var(--blue); box-shadow: 0 5px 16px var(--blue-glow); }
+      .plat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 800; }
+      .plat-tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--bg-soft-hi); color: var(--ink-2); flex-shrink: 0; }
       .plat-card.active .plat-tag { background: var(--blue); color: #fff; }
-      .plat-sub { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; }
+      .plat-sub { font-size: 11.2px; color: var(--ink-2); line-height: 1.35; }
 
-      /* Goal & Tone Chips */
-      .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .chip-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
       .tactile-chip {
-        padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 700;
+        padding: 8px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
         background: var(--bg-soft); border: 1.5px solid var(--border); color: var(--ink-2); cursor: pointer;
-        transition: transform 0.22s var(--spring), all 0.18s;
+        transition: transform 0.2s var(--spring), all 0.16s;
       }
-      .tactile-chip:hover { color: var(--ink-1); border-color: var(--border-hi); transform: translateY(-1px); }
-      .tactile-chip:active { transform: scale(0.94); }
-      .tactile-chip.goal.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
-      .tactile-chip.tone.active { background: var(--teal); border-color: var(--teal); color: #06251f; box-shadow: 0 6px 18px var(--teal-glow); }
+      .tactile-chip:hover { color: var(--ink-1); border-color: var(--border-hi); }
+      .tactile-chip.goal.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .tactile-chip.tone.active { background: var(--teal); border-color: var(--teal); color: #05221c; }
 
-      .pane-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
-      .nav-btn {
-        padding: 9px 16px; border-radius: 13px; font-size: 13px; font-weight: 800;
-        border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-1); cursor: pointer;
-        transition: transform 0.22s var(--spring), background 0.18s;
+      .why-box {
+        font-size: 12px; color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--border);
+        border-radius: 12px; padding: 10px 12px; line-height: 1.5; margin-bottom: 10px;
       }
-      .nav-btn:hover { transform: translateY(-1px); }
+      .why-box strong { color: var(--ink-1); }
+
+      .pane-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--border); }
+      .nav-btn {
+        padding: 9px 14px; border-radius: 12px; font-size: 12.8px; font-weight: 800;
+        border: 1px solid var(--border); background: var(--bg-soft); color: var(--ink-1); cursor: pointer;
+        transition: transform 0.2s var(--spring);
+      }
       .nav-btn:active { transform: scale(0.94); }
       .nav-btn.next { background: var(--ink-1); color: var(--bg); border-color: var(--ink-1); }
 
       /* Right Sticky Dual-Mode Output Console */
       .live-console {
-        position: sticky; top: 18px;
-        background: linear-gradient(180deg, rgba(19, 20, 29, 0.94), rgba(11, 12, 18, 0.97));
-        color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 26px; padding: 20px;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; gap: 13px;
+        min-width: 0; width: 100%; position: sticky; top: 16px;
+        background: linear-gradient(180deg, rgba(19, 20, 29, 0.95), rgba(11, 12, 18, 0.98));
+        color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 18px;
+        box-shadow: 0 26px 68px rgba(0, 0, 0, 0.44); display: flex; flex-direction: column; gap: 12px;
       }
 
-      .console-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .console-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
       .mac-dots { display: flex; gap: 6px; align-items: center; }
       .mac-dot { width: 10px; height: 10px; border-radius: 50%; }
       .mac-dot.r { background: #ff5f57; } .mac-dot.y { background: #febc2e; } .mac-dot.g { background: #28c840; }
 
-      /* Output Mode Segmented Switch */
       .out-switch {
         position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
         background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 11px; padding: 3px;
+        border-radius: 10px; padding: 3px;
       }
       .out-thumb {
         position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
-        background: #ffffff; border-radius: 8px; transition: transform 0.35s var(--spring); z-index: 0;
+        background: #ffffff; border-radius: 7px; transition: transform 0.34s var(--spring); z-index: 0;
       }
       .out-tab {
         position: relative; z-index: 1; border: none; background: transparent; color: #b4b6c4;
-        font-size: 12px; font-weight: 800; padding: 6px 12px; cursor: pointer; white-space: nowrap; transition: color 0.2s;
+        font-size: 11.8px; font-weight: 800; padding: 6px 10px; cursor: pointer; white-space: nowrap; transition: color 0.2s;
       }
       .out-tab.active { color: #111; }
 
-      .slot-tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; align-items: center; }
+      .slot-tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; align-items: center; }
       .slot-pill {
-        font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+        font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
         background: rgba(255, 77, 90, 0.2); border: 1px solid rgba(255, 130, 140, 0.4); color: #ffd0d5;
-        cursor: pointer; animation: popIn 0.3s var(--spring);
+        cursor: pointer; animation: popIn 0.28s var(--spring);
       }
-      .slot-pill:hover { background: rgba(255, 77, 90, 0.42); }
       @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
       .code-box {
+        width: 100%; max-width: 100%;
         background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 15px; padding: 15px; font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
-        font-size: 12.2px; line-height: 1.65; color: #e4e4e7; white-space: pre-wrap;
-        height: 365px; overflow-y: auto;
+        border-radius: 14px; padding: 14px;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace;
+        font-size: 12.6px; line-height: 1.66; color: #e4e4e7;
+        white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+        height: 360px; overflow-y: auto;
       }
-      .code-box::-webkit-scrollbar { width: 5px; }
-      .code-box::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+      .code-box::-webkit-scrollbar { width: 4px; }
+      .code-box::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 999px; }
 
-      .console-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .console-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .console-btns .full { grid-column: 1 / -1; }
 
       .magnetic-btn {
-        padding: 11px 14px; border-radius: 14px; border: none; font-size: 13.5px; font-weight: 800;
+        padding: 11px 12px; border-radius: 13px; border: none; font-size: 13px; font-weight: 800;
         cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        transition: transform 0.24s var(--spring), filter 0.18s, background 0.22s;
+        transition: transform 0.22s var(--spring), filter 0.18s, background 0.22s;
       }
-      .magnetic-btn:hover { transform: translateY(-1.5px); filter: brightness(1.08); }
+      .magnetic-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
       .magnetic-btn:active { transform: scale(0.95); }
-      .magnetic-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 26px var(--accent-glow); }
-      .magnetic-btn.primary.copied { background: linear-gradient(135deg, #10b981, #14d9b5); box-shadow: 0 10px 26px var(--teal-glow); }
+      .magnetic-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 24px var(--accent-glow); }
+      .magnetic-btn.primary.copied { background: linear-gradient(135deg, #10b981, #14d9b5); box-shadow: 0 10px 24px var(--teal-glow); }
       .magnetic-btn.secondary { background: rgba(255, 255, 255, 0.11); color: #fff; border: 1px solid rgba(255, 255, 255, 0.12); }
       .magnetic-btn.export { background: rgba(20, 217, 181, 0.16); color: #5eead4; border: 1px solid rgba(20, 217, 181, 0.34); }
 
+      /* Quick AI Launch Row */
+      .ai-launch {
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.12);
+        font-size: 11.5px; color: #9ca3af;
+      }
+      .ai-link {
+        color: #e4e4e7; text-decoration: none; font-weight: 700;
+        padding: 4px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1); transition: background 0.18s;
+      }
+      .ai-link:hover { background: rgba(255, 255, 255, 0.18); }
+
       /* 20 Laws 3D Card Deck */
-      .deck-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
-      .deck-title { font-size: 21px; font-weight: 900; letter-spacing: -0.02em; }
-      .seg-filter { display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 13px; padding: 4px; gap: 4px; }
-      .seg-btn { border: none; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 9px; cursor: pointer; transition: all 0.2s; }
+      .deck-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .deck-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+      .seg-filter { display: inline-flex; flex-wrap: wrap; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; }
+      .seg-btn { border: none; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; }
       .seg-btn.active { background: var(--ink-1); color: var(--bg); }
 
-      .deck-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; perspective: 1200px; }
-      @media (max-width: 1120px) { .deck-grid { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 780px) { .deck-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 520px) { .deck-grid { grid-template-columns: 1fr; } }
+      .deck-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; perspective: 1200px; }
+      @media (max-width: 1100px) { .deck-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 760px) { .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 480px) { .deck-grid { grid-template-columns: minmax(0, 1fr); } }
 
       .law-card {
-        position: relative; background: var(--bg-elev); backdrop-filter: blur(18px);
-        border: 1px solid var(--border); border-radius: 20px; padding: 16px; cursor: pointer;
-        display: flex; flex-direction: column; gap: 9px; overflow: hidden; transform-style: preserve-3d;
-        transition: transform 0.26s var(--spring), border-color 0.2s, box-shadow 0.26s;
+        min-width: 0; position: relative; background: var(--bg-elev); backdrop-filter: blur(18px);
+        border: 1px solid var(--border); border-radius: 18px; padding: 15px; cursor: pointer;
+        display: flex; flex-direction: column; gap: 8px; overflow: hidden; transform-style: preserve-3d;
+        transition: transform 0.24s var(--spring), border-color 0.2s, box-shadow 0.24s;
       }
       .law-card::before {
         content: ""; position: absolute; inset: 0;
-        background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 68%);
+        background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 68%);
         opacity: 0; transition: opacity 0.24s; pointer-events: none;
       }
       .law-card:hover::before { opacity: 1; }
-      .law-card:hover { border-color: var(--border-hi); }
-      .law-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow), 0 16px 34px var(--accent-glow); }
+      .law-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow), 0 14px 30px var(--accent-glow); }
 
       .law-top { display: flex; align-items: center; justify-content: space-between; }
       .law-num { font-family: ui-monospace, "SF Mono", monospace; font-size: 12px; font-weight: 900; padding: 3px 8px; border-radius: 7px; }
       .c-interrupt .law-num { background: var(--accent-glow); color: var(--accent); }
       .c-curiosity .law-num { background: var(--blue-glow); color: var(--blue); }
       .c-action .law-num { background: var(--teal-glow); color: var(--teal); }
-
       .law-toggle {
         width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border-hi);
         display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--ink-3);
-        transition: all 0.26s var(--spring);
+        transition: all 0.24s var(--spring);
       }
-      .law-card.selected .law-toggle { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(360deg) scale(1.06); }
-      .law-name { font-size: 15.5px; font-weight: 850; }
-      .law-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; }
-      .law-ex { margin-top: auto; font-size: 12px; font-weight: 600; color: var(--ink-1); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; }
+      .law-card.selected .law-toggle { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(360deg); }
+      .law-name { font-size: 15px; font-weight: 850; }
+      .law-desc { font-size: 12.2px; color: var(--ink-2); line-height: 1.48; }
+      .law-ex { margin-top: auto; font-size: 11.8px; font-weight: 600; color: var(--ink-1); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
 
-      /* Dynamic Island Dock */
+      /* Collapsible Dynamic Island Dock (Mobile-Safe!) */
       .island {
-        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90;
-        background: rgba(13, 14, 21, 0.92); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+        position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 90;
+        max-width: calc(100vw - 24px);
+        background: rgba(13, 14, 21, 0.94); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
         color: #fff; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
-        padding: 8px 10px 8px 16px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
-        display: flex; align-items: center; gap: 10px;
+        padding: 7px 9px 7px 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        display: flex; align-items: center; gap: 8px;
+        transition: all 0.3s var(--spring);
       }
-      .island-info { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-      .island-badge { background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
-      .island-btn { border: none; border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: transform 0.2s var(--spring); white-space: nowrap; }
-      .island-btn:active { transform: scale(0.92); }
+      .island.minimized { left: auto; right: 16px; transform: none; padding: 8px 12px; }
+      .island.minimized .island-full { display: none; }
+      .island-info { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+      .island-badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 999px; }
+      .island-btn { border: none; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
       .island-btn.roll { background: rgba(255, 255, 255, 0.13); color: #fff; }
-      .island-btn.dl { background: rgba(20, 217, 181, 0.2); color: #5eead4; }
       .island-btn.go { background: #fff; color: #111; }
+      .island-btn.min { background: transparent; color: #9ca3af; padding: 6px 8px; }
 
       .spark { position: fixed; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; z-index: 200; }
 
       /* SOP Modal */
       .modal-mask {
         position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(8px); z-index: 150;
-        display: flex; align-items: center; justify-content: center; padding: 20px;
+        display: flex; align-items: center; justify-content: center; padding: 16px;
         opacity: 0; pointer-events: none; transition: opacity 0.24s;
       }
       .modal-mask.open { opacity: 1; pointer-events: auto; }
       .modal-box {
         background: var(--bg-solid); color: var(--ink-1); border: 1px solid var(--border-hi);
-        border-radius: 24px; max-width: 680px; width: 100%; padding: 26px; box-shadow: var(--shadow-xl);
-        transform: scale(0.92) translateY(14px); transition: transform 0.34s var(--spring);
+        border-radius: 22px; max-width: 660px; width: 100%; padding: 22px; box-shadow: var(--shadow-xl);
+        max-height: 90vh; overflow-y: auto;
+        transform: scale(0.92) translateY(12px); transition: transform 0.32s var(--spring);
       }
       .modal-mask.open .modal-box { transform: scale(1) translateY(0); }
-      .sop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 16px 0 20px; }
+      .sop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; }
       @media (max-width: 560px) { .sop-grid { grid-template-columns: 1fr; } }
-      .sop-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 13px; }
-      .sop-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--accent); }
-      .sop-item p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+      .sop-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+      .sop-item strong { display: block; font-size: 13px; margin-bottom: 4px; color: var(--accent); }
+      .sop-item p { font-size: 12.2px; color: var(--ink-2); line-height: 1.5; }
+
+      /* Mobile Polish (<= 560px) */
+      @media (max-width: 560px) {
+        .wrap { padding: 12px 12px 0; }
+        .topbar { padding: 10px 12px; border-radius: 18px; }
+        .brand-pill { display: none; }
+        .icon-btn { padding: 6px 9px; font-size: 11.5px; }
+        .glass-panel, .live-console { padding: 15px; border-radius: 20px; }
+        .step-tab { font-size: 11.5px; padding: 8px 2px; }
+        .code-box { height: 320px; font-size: 12px; }
+        .island-ind-name { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -418,8 +473,8 @@
           <span class="brand-pill">16 行业 × 10 平台</span>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" id="openSopBtn" type="button">📖 小白规范</button>
-          <button class="icon-btn" id="soundBtn" type="button">🔊 音效开</button>
+          <button class="icon-btn" id="openSopBtn" type="button">📖 规范</button>
+          <button class="icon-btn" id="soundBtn" type="button">🔇 静音</button>
           <button class="icon-btn" id="themeBtn" type="button">☀️ 浅色</button>
           <a class="icon-btn" href="https://github.com/zhanglitai007-lang/hookcraft-skill" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
@@ -428,11 +483,11 @@
       <header class="hero">
         <div class="hero-pill">
           <span class="pulse-dot"></span>
-          <span>16 大行业模板 · 10 大内容与电商平台 · 支持一键直出文案 & 导出 .md 文档</span>
+          <span>16 大行业 · 10 大平台 · 20 条心理学法则实时驱动</span>
         </div>
         <h1>像玩游戏一样，孵化你的<span class="grad-text">行业爆款</span></h1>
         <p class="hero-sub">
-          小白零门槛：点选行业、填大白话痛点、选平台与目标，右侧即时生成「可直接发布的文案初稿」与「专属 AI 提示词」，一键复制或导出文档。
+          小白零门槛：点选行业、填大白话痛点、选平台与法则，右侧实时生成「可直接修改发布的文案初稿」与「专属 AI 提示词」，自动保存不丢失。
         </p>
       </header>
 
@@ -442,29 +497,33 @@
             <div class="stepper-thumb" id="stepperThumb"></div>
             <button class="step-tab active" data-step="0" type="button">① 定行业</button>
             <button class="step-tab" data-step="1" type="button">② 定产品</button>
-            <button class="step-tab" data-step="2" type="button">③ 选平台目标</button>
-            <button class="step-tab" data-step="3" type="button">④ 语气与导出</button>
+            <button class="step-tab" data-step="2" type="button">③ 选平台</button>
+            <button class="step-tab" data-step="3" type="button">④ 调语气</button>
           </div>
 
-          <!-- Pane 1: 16 Industries + Search -->
+          <!-- Pane 1: 16 Industries -->
           <div class="step-pane active" data-pane="0">
             <div class="pane-head">
-              <div class="pane-title">选择你的行业赛道（16 大赛道）</div>
-              <span class="pane-hint">点击即刻载入小白范例</span>
+              <div class="pane-title">选择行业赛道（16 大赛道）</div>
+              <span class="pane-hint">点击自动填入范例</span>
             </div>
             <input class="mini-search" id="indSearch" type="search" placeholder="🔍 搜索行业（如：旅游、酒店、装修、汽车、法律、宠物...）" />
             <div class="ind-grid" id="indGrid"></div>
             <div class="pane-footer">
-              <span class="pane-hint">选好行业后，产品与痛点模板已自动填好</span>
+              <span class="pane-hint">自动保存进度，刷新不丢</span>
               <button class="nav-btn next" data-go="1" type="button">下一步：定产品 →</button>
             </div>
           </div>
 
-          <!-- Pane 2: Product -->
+          <!-- Pane 2: Product Definition -->
           <div class="step-pane" data-pane="1">
             <div class="pane-head">
-              <div class="pane-title">用大白话定义你的产品</div>
-              <span class="pane-hint">越具体，直出文案越像爆款</span>
+              <div class="pane-title">用大白话定义产品</div>
+              <span class="status-pill" id="fillStatus">✅ 4/4 已填完</span>
+            </div>
+            <div class="good-bad-tip">
+              <span class="bad">✗ 避免空话：</span>“高端品质、全面赋能” &nbsp;|&nbsp;
+              <span class="good">✓ 推荐写法：</span>写具体人群 + 真实数字（如“15 天完工零增项”）
             </div>
             <div class="field-stack">
               <div class="field-row">
@@ -488,53 +547,57 @@
             </div>
             <div class="pane-footer">
               <button class="nav-btn" data-go="0" type="button">← 上一步</button>
-              <button class="nav-btn next" data-go="2" type="button">下一步：选平台与目标 →</button>
+              <button class="nav-btn" id="resetSampleBtn" type="button">↺ 恢复行业范例</button>
+              <button class="nav-btn next" data-go="2" type="button">下一步：选平台 →</button>
             </div>
           </div>
 
           <!-- Pane 3: 10 Platforms + 4 Goals -->
           <div class="step-pane" data-pane="2">
             <div class="pane-head">
-              <div class="pane-title">选择发布平台（10 大渠道）与目标</div>
-              <span class="pane-hint">不同平台自动切换专属排版结构</span>
+              <div class="pane-title">选择平台（10 大渠道）与目标</div>
+              <span class="pane-hint">切换平台实时改排版</span>
             </div>
             <div class="plat-grid" id="platGrid"></div>
 
-            <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:7px;">核心商业目标（点击自动推荐 3 条心理学法则）</div>
+            <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:7px;">核心商业目标（自动匹配黄金法则）</div>
             <div class="chip-group" id="goalChips"></div>
+            <div class="why-box" id="whyGoalBox"></div>
 
             <div class="pane-footer">
               <button class="nav-btn" data-go="1" type="button">← 上一步</button>
-              <button class="nav-btn next" data-go="3" type="button">下一步：调语气与一键导出 →</button>
+              <button class="nav-btn next" data-go="3" type="button">下一步：调语气与导出 →</button>
             </div>
           </div>
 
-          <!-- Pane 4: Tone + Quick Export -->
+          <!-- Pane 4: Tone + Quick Deck Trigger -->
           <div class="step-pane" data-pane="3">
             <div class="pane-head">
-              <div class="pane-title">选择文案语气 & 一键导出交付</div>
-              <span class="pane-hint">右侧可切换「直出文案」与「AI 指令」</span>
+              <div class="pane-title">调整语气人设 & 导出交付</div>
+              <span class="pane-hint">切换语气实时重写直出文案</span>
             </div>
-            <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">文案人设语气</div>
+            <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">文案语气风格</div>
             <div class="chip-group" id="toneChips"></div>
 
-            <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:16px;padding:15px;margin-top:8px;">
-              <div style="font-size:13.5px;font-weight:800;margin-bottom:6px;">🎉 小白 3 种一键导出方式：</div>
-              <p style="font-size:12.8px;color:var(--ink-2);line-height:1.6;">
-                1. 点右侧 <strong>「✨ 直出文案草稿」</strong>：无需登录任何 AI，直接拿到按当前平台排好版的完整文案初稿；<br />
-                2. 点右侧 <strong>「⚡ AI 深度指令」</strong>：一键复制喂给 DeepSeek / ChatGPT / Gemini 深度润色；<br />
-                3. 点 <strong>「⬇️ 导出 .md 全案」</strong>：把产品定义卡 + 直出文案 + AI 指令打包下载成文档留存。
-              </p>
+            <div class="why-box">
+              <strong>💡 怎么用效果最好？</strong><br />
+              • <strong>赶时间直接发</strong>：复制右侧「✨ 直出文案」，按括号微调即可发布；<br />
+              • <strong>要极致爆款质感</strong>：切到「⚡ AI 深度指令」一键复制，点下方 DeepSeek / 豆包 / ChatGPT 直达粘贴！
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button class="nav-btn" id="jumpDeckBtn" type="button">🧠 去下方自选 20 条法则</button>
+              <button class="nav-btn next" id="paneExportBtn" type="button">⬇️ 一键导出 .md 全案</button>
             </div>
 
             <div class="pane-footer">
               <button class="nav-btn" data-go="2" type="button">← 上一步</button>
-              <button class="nav-btn next" id="paneExportBtn" type="button">⬇️ 一键导出完整文案包 (.md)</button>
+              <span class="pane-hint">全部内容已实时同步到右侧</span>
             </div>
           </div>
         </div>
 
-        <!-- Right Dual-Mode Live Output Console -->
+        <!-- Right Dual-Mode Live Console -->
         <aside class="live-console">
           <div class="console-bar">
             <div class="mac-dots">
@@ -544,7 +607,7 @@
             </div>
             <div class="out-switch" id="outSwitch">
               <div class="out-thumb" id="outThumb"></div>
-              <button class="out-tab active" data-mode="draft" type="button">✨ 一键直出文案</button>
+              <button class="out-tab active" data-mode="draft" type="button">✨ 直出文案</button>
               <button class="out-tab" data-mode="prompt" type="button">⚡ AI 深度指令</button>
             </div>
           </div>
@@ -556,7 +619,15 @@
           <div class="console-btns">
             <button class="magnetic-btn primary full" id="copyMainBtn" type="button">📋 复制当前直出文案</button>
             <button class="magnetic-btn secondary" id="shuffleBtn" type="button">🎲 摇 3 条法则</button>
-            <button class="magnetic-btn export" id="exportBtn" type="button">⬇️ 导出 .md 文档</button>
+            <button class="magnetic-btn export" id="exportBtn" type="button">⬇️ 导出 .md 全案</button>
+          </div>
+
+          <div class="ai-launch">
+            <span>复制后一键去粘贴：</span>
+            <a class="ai-link" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek ↗</a>
+            <a class="ai-link" href="https://www.doubao.com/chat/" target="_blank" rel="noopener">豆包 ↗</a>
+            <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+            <a class="ai-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
           </div>
         </aside>
       </section>
@@ -566,7 +637,7 @@
         <div class="deck-header">
           <div>
             <h2 class="deck-title">🧠 20 条心理学钩子卡片库</h2>
-            <p class="pane-hint">点击任意卡片实时挂载或卸载 · 右侧文案与指令 0 延迟同步更新</p>
+            <p class="pane-hint">点击任意卡片实时挂载或卸载 · 右侧每一条直出开头都会按所选法则实时重写</p>
           </div>
           <div class="seg-filter" id="segFilter">
             <button class="seg-btn active" data-cat="all" type="button">全部 20</button>
@@ -579,44 +650,44 @@
       </section>
     </div>
 
-    <!-- Dynamic Island Dock -->
-    <div class="island" role="region" aria-label="快捷灵动岛">
+    <!-- Mobile-Safe Collapsible Dynamic Island Dock -->
+    <div class="island" id="islandDock" role="region" aria-label="快捷灵动岛">
       <div class="island-info">
         <span class="pulse-dot"></span>
-        <span id="islandInd">AI / 效率工具</span>
-        <span class="island-badge" id="islandCount">3 条法则</span>
+        <span class="island-ind-name" id="islandInd">旅游 / 酒店 / 门票</span>
+        <span class="island-badge" id="islandCount">3 法则</span>
       </div>
-      <button class="island-btn roll" id="islandRoll" type="button">🎲 摇组合</button>
-      <button class="island-btn dl" id="islandExport" type="button">⬇️ 导出</button>
-      <button class="island-btn go" id="islandCopy" type="button">📋 复制文案</button>
+      <button class="island-btn roll island-full" id="islandRoll" type="button">🎲 摇法则</button>
+      <button class="island-btn go island-full" id="islandCopy" type="button">📋 复制</button>
+      <button class="island-btn min" id="islandMinBtn" type="button" title="收起/展开底栏">✕</button>
     </div>
 
     <!-- Beginner SOP Modal -->
     <div class="modal-mask" id="sopModal">
       <div class="modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="font-size:19px;font-weight:900;">📖 小白 1 分钟上手规范</h2>
+          <h2 style="font-size:18px;font-weight:900;">📖 小白 1 分钟上手规范</h2>
           <button class="icon-btn" id="closeSopBtn" type="button">✕ 关闭</button>
         </div>
-        <p style="font-size:13px;color:var(--ink-2);margin-top:8px;">
-          不需要懂 Prompt，按左侧 4 步点选，工作台直接为你生成「可发平台的爆款初稿」+「AI 深度润色指令」：
+        <p style="font-size:12.8px;color:var(--ink-2);margin-top:8px;">
+          按左侧 4 步点选，右侧会同时生成「按所选心理学法则实时改写的直出文案」与「喂给 DeepSeek/豆包/ChatGPT 的深度指令」：
         </p>
         <div class="sop-grid">
           <div class="sop-item">
             <strong>① 定行业（16 大赛道）</strong>
-            <p>支持搜索或直接点选行业，系统立刻填好一套真实的产品、人群与痛点范例。</p>
+            <p>支持搜索行业，点击即刻填入真实范例，全部输入自动本地保存，刷新不丢。</p>
           </div>
           <div class="sop-item">
-            <strong>② 定产品（大白话 4 问）</strong>
-            <p>把范例里的词换成你自己的产品与核心优势，避免“赋能/闭环”等假大空话术。</p>
+            <strong>② 定产品（说大白话）</strong>
+            <p>写清具体人群、痛点与数字对比，避开“赋能、闭环、超好用”等空泛词。</p>
           </div>
           <div class="sop-item">
             <strong>③ 选平台与商业目标</strong>
-            <p>支持小红书、抖音、视频号、X、YouTube、B站、公众号、朋友圈、详情页等 10 大渠道。</p>
+            <p>覆盖小红书、抖音、视频号、X、YouTube、B站、公众号、私域、详情页、直播 10 大渠道。</p>
           </div>
           <div class="sop-item">
-            <strong>④ 一键直出 & 导出文档</strong>
-            <p>直接复制右侧「直出文案」修改发布，或点「导出 .md」打包保存完整定位+文案+Prompt。</p>
+            <strong>④ 一键出稿或跳 AI 精修</strong>
+            <p>可直接复制直出文案发平台，或一键导出 .md 全案，也能点按钮直达 DeepSeek / 豆包 深度润色。</p>
           </div>
         </div>
         <button class="magnetic-btn primary" id="startUseBtn" type="button" style="width:100%;">我明白了，开始孵化 🚀</button>
@@ -624,9 +695,11 @@
     </div>
 
     <script>
-      let soundOn = true;
+      const STORAGE_KEY = "hookcraft_studio_state_v4";
+      let soundOn = false; // Default muted for polite UX
       let audioCtx = null;
-      function playTick(freq = 560, dur = 0.032, type = "sine") {
+
+      function playTick(freq = 560, dur = 0.03, type = "sine") {
         if (!soundOn) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -634,8 +707,8 @@
           const gain = audioCtx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(freq * 1.32, audioCtx.currentTime + dur);
-          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.3, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(0.038, audioCtx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -646,69 +719,69 @@
 
       function burst(x, y) {
         const colors = ["#ff4d5a", "#4f8cff", "#14d9b5", "#fbbf24", "#ffffff"];
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 14; i++) {
           const el = document.createElement("div");
           el.className = "spark";
           el.style.left = x + "px";
           el.style.top = y + "px";
           el.style.background = colors[i % colors.length];
           document.body.appendChild(el);
-          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
-          const dist = 38 + Math.random() * 62;
+          const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+          const dist = 34 + Math.random() * 54;
           el.animate(
             [
-              { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
-              { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 18}px) scale(0.2) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+              { transform: "translate(0,0) scale(1)", opacity: 1 },
+              { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 16}px) scale(0.2)`, opacity: 0 }
             ],
-            { duration: 500 + Math.random() * 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+            { duration: 480 + Math.random() * 180, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
           ).onfinish = () => el.remove();
         }
       }
 
       const INDUSTRIES = [
-        { id: "ai_tech", ico: "🤖", name: "AI / 效率工具", meta: "SaaS · 插件 · 工作流", product: "AI 自动剪辑与口播提效工作流", audience: "想做短视频但没时间剪辑的自媒体人、个体创业者", pain: "拍完一条 2 分钟视频剪辑要花 4 小时，做着做着就断更", value: "输入文案 10 分钟自动生成配音、字幕与分镜，实测效率提升 5 倍" },
-        { id: "travel", ico: "✈️", name: "旅游 / 酒店 / 门票", meta: "景区 · 民宿 · 亲子游", product: "江浙沪周末温泉民宿 + 景区免排队通票", audience: "周末想带娃或情侣出游、怕踩雷又懒得做攻略的城市白领", pain: "照网红图订的酒店货不对板，去景区排队 2 小时玩 10 分钟", value: "实拍无滤镜踩点验证，含早晚双餐+VIP 快速通道，人均不到 399" },
-        { id: "beauty", ico: "✨", name: "美妆 / 个护", meta: "护肤 · 彩妆 · 功效品", product: "敏感肌精简修护精华液", audience: "换季泛红起皮、涂什么都刺痛的 22-35 岁女生", pain: "买了一堆大牌护肤品层层叠加，皮肤屏障反而越来越薄", value: "0 香精 0 酒精极简配方，1 瓶替代水乳精华，实测 7 天退红稳态" },
-        { id: "food", ico: "🥗", name: "餐饮 / 大健康", meta: "轻食 · 控糖 · 滋补", product: "低 GI 控糖代餐轻食盒", audience: "久坐不动、饭后犯困又管不住嘴的上班族", pain: "吃水煮菜坚持不到 3 天就暴食反弹，点外卖又油腻发胖", value: "3 分钟开袋即食，高蛋白饱腹 5 小时，热量不到普通外卖一半" },
-        { id: "home_deco", ico: "🏠", name: "房产 / 装修 / 家居", meta: "翻新 · 定制 · 租房避坑", product: "二手老房 15 天局部厨卫快装方案", audience: "预算有限、不想大拆大改又受不了老破小厨卫的刚需业主", pain: "传统装修工期动辄 3 个月、增项翻倍，住得糟心又怕被坑", value: "一口价合同零增项，15 天标准化焕新，环保材料完工即住" },
-        { id: "auto", ico: "🚗", name: "汽车 / 测评 / 车后", meta: "新能源 · 二手车 · 养护", product: "新能源隐形车衣 + 二手车独立检测", audience: "刚提新车怕剐蹭，或想买二手车怕买到事故水泡车的车主", pain: "4S 店报价虚高一倍，二手车商套路深，小白看不出调表翻新", value: "268 项专业漆面与三电检测出报告，源头直贴质保 10 年省 40%" },
-        { id: "law_fin", ico: "⚖️", name: "法律 / 财税 / 保险", meta: "普法 · 节税 · 家庭保障", product: "中小微企业合同审查与合规节税顾问", audience: "年流水百万以上、不懂法务财税的小微企业老板与个体户", pain: "签了坑人合同货款要不回来，多交冤枉税还埋下稽查隐患", value: "10 年资深律师+注册会计师联合把关，1 次梳理堵住 90% 风险" },
-        { id: "agri", ico: "🌾", name: "农特产 / 产地直发", meta: "鲜果 · 茶叶 · 原产地", product: "云南高海拔树熟冰糖心苹果（现摘直发）", audience: "给家里老人孩子买水果、讨厌催熟打蜡冷库果的家庭主妇", pain: "超市高价水果看着光鲜却干柴没味，不知道放了几个月冷库", value: "凌晨果园现摘不打蜡不泡药，坏果包赔，顺丰 48 小时直达" },
-        { id: "pet_baby", ico: "🐾", name: "宠物 / 母婴 / 亲子", meta: "养宠 · 育儿 · 遛娃好物", product: "0 谷物高肉低敏烘焙猫粮", audience: "操心主子软便掉毛、成分党精养的 90/00 后铲屎官", pain: "大牌膨化粮油腻黑下巴，网红粮配料虚标，换粮拉肚子一周", value: "88% 鲜肉低温烘焙不喷油，附第三方质检报告，14 天便便成型" },
-        { id: "health_med", ico: "🏥", name: "口腔 / 养生 / 康养", meta: "正畸 · 体检 · 中医调理", product: "数字化隐形矫正方案（免费 3D 口扫）", audience: "在意露齿笑、怕钢牙磨嘴又担心乱收费的职场年轻人", pain: "去诊所拍完片被各种制造焦虑推销，报价从一万到五万看不懂", value: "3 分钟 3D 口扫先看矫正效果，透明一口价无隐形消费" },
-        { id: "home_srv", ico: "🧹", name: "家政 / 收纳 / 维修", meta: "清洗 · 整理 · 同城上门", product: "全屋高温蒸汽空调油烟机深度拆洗", audience: "没时间打扫、家里有娃有老人注重空气卫生的同城家庭", pain: "空调吹出霉味、油烟机滴油，路边游击队洗不干净还乱加钱", value: "140°C 高温除菌率 99%，全程明码标价不推销，洗完像新机" },
-        { id: "edu", ico: "📚", name: "知识付费 / IP", meta: "课程 · 社群 · 咨询", product: "零基础 AI 副业实战营", audience: "想下班增加副业收入但完全不懂代码的普通职场人", pain: "收藏几百个免费教程从没打开，听完大课还是不知道怎么变现", value: "手把手带跑 3 个真实可收款小项目，21 天跑通第一笔副业闭环" },
-        { id: "b2b", ico: "💼", name: "SaaS / 企业服务", meta: "B2B · CRM · 降本增效", product: "自动化客户线索跟进 CRM", audience: "10-50 人中小企业的销售总监与老板", pain: "花大价钱买来的线索销售忘跟进、离职带走，流失率超 60%", value: "线索自动分配+超时预警+话术辅助，上线 30 天成交率提升 38%" },
-        { id: "local", ico: "🏪", name: "实体门店 / 本地生活", meta: "理疗 · 餐饮 · 体验馆", product: "社区肩颈筋膜深度放松馆", audience: "长期低头看电脑、肩颈僵硬失眠的周边白领", pain: "普通按摩店按完只爽 1 小时，还一直被推销办高价年卡", value: "全程无推销不办卡，45 分钟精准松解斜方肌，按完当晚睡得香" },
-        { id: "ecom", ico: "📦", name: "电商 / 新消费", meta: "家居 · 数码 · 爆品", product: "人体工学护腰折叠午休椅", audience: "每天伏案 8 小时以上、午休只能趴桌子手麻的办公族", pain: "趴桌睡醒脖子疼胃胀气，普通折叠床占地方又不好收纳", value: "3 秒展开 155° 零重力平躺，收起仅占 0.1㎡，久坐午休二合一" },
-        { id: "custom", ico: "✏️", name: "自定义行业", meta: "空白模板 · 自由定义", product: "", audience: "", pain: "", value: "" }
+        { id: "ai_tech", ico: "🤖", name: "AI / 效率工具", meta: "SaaS · 插件 · 工作流", product: "AI 自动剪辑工作流", audience: "没时间剪辑的自媒体人", pain: "剪一条 2 分钟视频要花 4 小时", value: "输入文案 10 分钟出成片，效率翻 5 倍" },
+        { id: "travel", ico: "✈️", name: "旅游 / 酒店 / 门票", meta: "景区 · 民宿 · 亲子游", product: "周末温泉民宿+景区免排队通票", audience: "周末带娃或情侣出游的白领", pain: "网红酒店货不对板、景区排队 2 小时", value: "实拍踩点含双餐+VIP通道，人均不到 399" },
+        { id: "beauty", ico: "✨", name: "美妆 / 个护", meta: "护肤 · 彩妆 · 功效品", product: "敏感肌精简修护精华", audience: "换季泛红刺痛的敏感肌女生", pain: "大牌层层叠加反而越涂越敏", value: "0 香精 1 瓶顶 3 瓶，实测 7 天退红稳态" },
+        { id: "food", ico: "🥗", name: "餐饮 / 大健康", meta: "轻食 · 控糖 · 滋补", product: "低 GI 控糖代餐轻食盒", audience: "久坐犯困又想控糖的上班族", pain: "吃水煮菜 3 天就暴食反弹", value: "3 分钟即食饱腹 5 小时，热量不到外卖一半" },
+        { id: "home_deco", ico: "🏠", name: "房产 / 装修 / 家居", meta: "翻新 · 定制 · 避坑", product: "老房 15 天厨卫快装方案", audience: "预算有限想翻新老房的业主", pain: "传统装修 3 个月还疯狂增项", value: "一口价零增项，15 天环保完工即住" },
+        { id: "auto", ico: "🚗", name: "汽车 / 测评 / 车后", meta: "新能源 · 二手车 · 养护", product: "二手车 268 项独立检测+车衣", audience: "怕买到事故车的准车主", pain: "车商套路深看不出调表翻新", value: "独立漆面三电报告，源头直贴省 40%" },
+        { id: "law_fin", ico: "⚖️", name: "法律 / 财税 / 保险", meta: "普法 · 节税 · 家庭保障", product: "小微企业合同审查与合规节税", audience: "流水百万以上的小微老板", pain: "签错合同回不了款还多交冤枉税", value: "律师+注会联合把关，堵住 90% 风险" },
+        { id: "agri", ico: "🌾", name: "农特产 / 产地直发", meta: "鲜果 · 茶叶 · 原产地", product: "云南高海拔树熟冰糖心苹果", audience: "注重水果新鲜度的宝妈家庭", pain: "超市高价水果干柴没味像冷库果", value: "凌晨现摘不打蜡，顺丰 48 小时直达" },
+        { id: "pet_baby", ico: "🐾", name: "宠物 / 母婴 / 亲子", meta: "养宠 · 育儿 · 遛娃", product: "0 谷物高肉低敏烘焙猫粮", audience: "操心主子软便的成分党铲屎官", pain: "膨化粮油腻黑下巴，换粮就拉稀", value: "88% 鲜肉低温烘焙，附质检 14 天便成型" },
+        { id: "health_med", ico: "🏥", name: "口腔 / 养生 / 康养", meta: "正畸 · 体检 · 调理", product: "数字化隐形矫正（免费 3D 口扫）", audience: "在意露齿笑又怕乱收费的年轻人", pain: "诊所报价从一万到五万完全看不懂", value: "3 分钟 3D 预看效果，透明一口价无套路" },
+        { id: "home_srv", ico: "🧹", name: "家政 / 收纳 / 维修", meta: "清洗 · 整理 · 同城上门", product: "140°C 高温空调油烟机拆洗", audience: "家里有娃注重空气卫生的家庭", pain: "空调吹霉味，游击队洗不净还加价", value: "除菌率 99% 全程明码标价不推销" },
+        { id: "edu", ico: "📚", name: "知识付费 / IP", meta: "课程 · 社群 · 咨询", product: "零基础 AI 副业 21 天实战营", audience: "想下班增收的普通职场人", pain: "收藏几百个免费教程从没变现", value: "带跑 3 个真实收款项目，21 天跑通闭环" },
+        { id: "b2b", ico: "💼", name: "SaaS / 企业服务", meta: "B2B · CRM · 降本增效", product: "自动化线索跟进 CRM", audience: "10-50 人企业销售总监与老板", pain: "花钱买的线索销售忘跟进流失 60%", value: "自动分配+超时预警，30 天成交涨 38%" },
+        { id: "local", ico: "🏪", name: "实体门店 / 本地生活", meta: "理疗 · 餐饮 · 体验馆", product: "社区肩颈筋膜深度放松馆", audience: "长期低头肩颈僵硬的周边白领", pain: "普通按摩只爽 1 小时还狂推年卡", value: "全程无推销不办卡，45 分钟松解睡得香" },
+        { id: "ecom", ico: "📦", name: "电商 / 新消费", meta: "家居 · 数码 · 爆品", product: "人体工学护腰折叠午休椅", audience: "午休只能趴桌手麻的办公族", pain: "趴睡脖子疼，折叠床又占地方", value: "3 秒展开 155° 平躺，收起仅占 0.1㎡" },
+        { id: "custom", ico: "✏️", name: "自定义行业", meta: "空白模板 · 自由填写", product: "", audience: "", pain: "", value: "" }
       ];
 
       const PLATFORMS = [
-        { id: "xhs", name: "📕 小红书图文", tag: "强封面+搜索", rule: "标题 ≤ 20 字带符号/数字，首段 ≤ 50 字痛点破冰，配真实感分段与 #标签" },
-        { id: "dy", name: "🎬 抖音短视频", tag: "前3秒停滑", rule: "前 3 秒口播 ≤ 30 字极度口语化，快节奏短句，中段反转+结尾引导评论" },
-        { id: "sph", name: "📺 微信视频号", tag: "社交转发", rule: "真诚平实口播，强生活共鸣/实用干货，结尾自然引导转发给家人或同行" },
-        { id: "x", name: "𝕏 X / Twitter", tag: "观点锐度", rule: "首推 ≤ 45 字（或英文 ≤ 25 words）强反常识观点，短句换行，适合 Thread 展开" },
-        { id: "yt", name: "▶️ YouTube / Shorts", tag: "高CTR标题", rule: "高点击率标题 + 封面 4 字视觉大字 + 前 15 秒强悬念/对比 Hook 留住观众" },
-        { id: "bili", name: "🅱️ B 站中长视频", tag: "硬核干货", rule: "实测/拆解型标题，开头亮出惊人对比结果，自然融入弹幕互动梗与结构进度" },
-        { id: "gzh", name: "📰 微信公众号", tag: "深度阅读", rule: "强情绪/悬念标题（22 字内），开头用真实场景或反差故事切入，结尾引导在看" },
-        { id: "wx", name: "💬 朋友圈 / 私域", tag: "熟人信任", rule: "像朋友随手分享真实踩坑与好物，拒绝群发广告腔，自然引出私聊或评论" },
-        { id: "pdp", name: "🛒 电商详情页", tag: "3秒促单", rule: "首屏大标题 ≤ 16 字 + 痛点前后对比 + 量化核心卖点 + 零风险信任背书" },
-        { id: "live", name: "🎙️ 直播 / 播客开场", tag: "留人话术", rule: "前 10 秒强提问互动留人，抛出具体痛点福利钩子，引导公屏扣字拉高热度" }
+        { id: "xhs", name: "📕 小红书图文", tag: "标题≤20字", rule: "标题≤20字带数字/符号，首段≤50字痛点破冰，配表情分段与 #标签" },
+        { id: "dy", name: "🎬 抖音短视频", tag: "前3秒≤30字", rule: "前3秒口播≤30字极度口语化，快节奏短句，中段反转+结尾引导评论" },
+        { id: "sph", name: "📺 微信视频号", tag: "社交转发", rule: "真诚平实口播，强生活共鸣与干货感，结尾自然引导转发给家人朋友" },
+        { id: "x", name: "𝕏 X / Twitter", tag: "首推≤45字", rule: "首推≤45字强反常识观点，短句换行有节奏感，适合 Thread 展开" },
+        { id: "yt", name: "▶️ YouTube", tag: "高CTR封面", rule: "高点击率标题 + 封面4字大字 + 前15秒悬念对比 Hook 留住观众" },
+        { id: "bili", name: "🅱️ B 站视频", tag: "硬核实测", rule: "实测/拆解型标题，开头亮出惊人对比结果，自然融入弹幕互动梗" },
+        { id: "gzh", name: "📰 微信公众号", tag: "悬念标题", rule: "强情绪/悬念标题（22字内），开头用真实场景故事切入，结尾引导在看" },
+        { id: "wx", name: "💬 朋友圈私域", tag: "熟人信任", rule: "像朋友随手分享真实踩坑与好物，拒绝群发广告腔，自然引出私聊" },
+        { id: "pdp", name: "🛒 电商详情页", tag: "首屏≤16字", rule: "首屏大标题≤16字 + 痛点前后对比 + 量化核心卖点 + 信任背书" },
+        { id: "live", name: "🎙️ 直播/播客", tag: "10秒留人", rule: "前10秒强提问互动留人，抛出具体痛点福利钩子，引导公屏扣字" }
       ];
 
       const GOALS = [
-        { id: "traffic", label: "🔥 破圈拉新", rec: ["05", "03", "08"], desc: "最大化前 3 秒停滑率与完播率" },
-        { id: "seed", label: "🌱 痛点种草", rec: ["06", "09", "13"], desc: "戳痛点并用真实细节与反转建信任" },
-        { id: "convert", label: "💰 留资成交", rec: ["18", "19", "15"], desc: "直击困扰、量化收益并推动立刻行动" },
-        { id: "brand", label: "🏆 树权威认知", rec: ["17", "20", "16"], desc: "输出独立逆向视角与行业真相" }
+        { id: "traffic", label: "🔥 破圈拉新", rec: ["05", "03", "08"], why: "拉新最缺前 3 秒停滑：用「反常识 + 打断模式 + 信息缺口」强行把划走的手指拉回来。" },
+        { id: "seed", label: "🌱 痛点种草", rec: ["06", "09", "13"], why: "种草最怕像硬广：用「负面踩坑 + 具体细节 + 预测误差反转」快速建立真实信任。" },
+        { id: "convert", label: "💰 留资成交", rec: ["18", "19", "15"], why: "成交需要临门一脚：用「直击困扰 + 精准数字 + 真实稀缺感」推动立刻咨询下单。" },
+        { id: "brand", label: "🏆 树权威认知", rec: ["17", "20", "16"], why: "立人设靠独立视角：用「逆向观点 + 行业真相 + 最新实测」迅速拉开同行差距。" }
       ];
 
       const TONES = [
-        { id: "friend", label: "😊 真诚朋友聊", style: "像靠谱老朋友喝咖啡聊天，真诚、口语化、零推销感" },
-        { id: "sharp", label: "⚡ 犀利破局风", style: "观点直接犀利、敢说大实话、一针见血拆穿行业套路" },
-        { id: "pro", label: "🔬 硬核科普风", style: "逻辑清晰、数据与实测说话、理性克制、高专业信任度" },
-        { id: "humor", label: "😄 幽默自嘲风", style: "轻松带点自嘲和生活梗，笑完顺理成章记住产品卖点" }
+        { id: "friend", label: "😊 真诚朋友聊", prefix: "说句掏心窝的，", suffix: "真别再走弯路了。", style: "像靠谱老朋友聊天，真诚、口语化、零推销感" },
+        { id: "sharp", label: "⚡ 犀利破局风", prefix: "讲句得罪人的大实话：", suffix: "别再交智商税了。", style: "观点直接犀利、一针见血拆穿行业套路" },
+        { id: "pro", label: "🔬 硬核科普风", prefix: "实测对比后的结论：", suffix: "数据不会骗人。", style: "逻辑清晰、数据与实测说话、专业克制" },
+        { id: "humor", label: "😄 幽默自嘲风", prefix: "笑死，以前我也踩过这坑：", suffix: "早知道真能省一半心。", style: "轻松自嘲带生活梗，笑完记住产品卖点" }
       ];
 
       const LAWS = [
@@ -734,7 +807,54 @@
         { id: "20", name: "鲜为人知的真相", cat: "action", desc: "从行业内幕与真实另一面切入，拒绝空洞煽动。", ex: "“说实话，这是很多同行不愿公开的细节。”" }
       ];
 
-      const state = {
+      // Smart phrase trimmer: prefers breaking at Chinese punctuation so it never cuts mid-word
+      function clip(str, max) {
+        const s = (str || "").trim().replace(/[。！!？?]+$/, "");
+        if (!s || s.length <= max) return s;
+        const parts = s.split(/[，,、；;]/).filter(Boolean);
+        let acc = "";
+        for (const part of parts) {
+          const next = acc ? `${acc}，${part}` : part;
+          if (next.length <= max) acc = next;
+          else break;
+        }
+        return acc || s.slice(0, max);
+      }
+
+      // True per-law hook generator (each of the 20 laws produces a genuinely distinct hook!)
+      function generateHookForLaw(lawId, ctx) {
+        const { prod, aud, pain, val, tone } = ctx;
+        const p = clip(prod, 18) || "这个方案";
+        const a = clip(aud, 12) || "大家";
+        const pn = clip(pain, 18) || "反复踩坑";
+        const v = clip(val, 24) || "省心省力";
+
+        const map = {
+          "01": `唉，居然还有这种玩法？用「${p}」直接跳过「${pn}」，${v}。`,
+          "02": `${tone.prefix}大多数${a}都忽略了一点：与其忍受${pn}，不如试试${p}。`,
+          "03": `先等等。还在因为「${pn}」头疼？换个思路，${v}。`,
+          "04": `没想到吧！约八成${a}还不知道，其实「${p}」能做到${v}。`,
+          "05": `越按老办法折腾，越容易「${pn}」。其实换用${p}，${v}。`,
+          "06": `照这样下去只会在「${pn}」上白花钱。${tone.suffix}试试${p}。`,
+          "07": `为什么同样是${a}，别人早就告别「${pn}」，你还在原地踩坑？`,
+          "08": `只换了「${p}」这一步，${pn}立刻消失——但 90% 的人第一步就选错了。`,
+          "09": `不吹虚的，亲测「${p}」：${v}，${a}直接抄作业。`,
+          "10": `我太懂「${pn}」有多崩溃了…直到换上${p}，才算真正松了口气。`,
+          "11": `笑死，以前我也被「${pn}」折磨到怀疑人生，试完${p}直接真香。`,
+          "12": `明明花了不少钱，结果还是「${pn}」？其实问题根源在这：${v}。`,
+          "13": `本来以为「${p}」又是智商税，亲测之后意外打脸：${v}！`,
+          "14": `⚠️ ${a}注意：解决「${pn}」，只看【${p}】这 1 点就够了。`,
+          "15": `本期「${p}」实测福利名额有限，不想再踩「${pn}」的坑抓紧看。`,
+          "16": `【最新实测】最近刷屏的「${p}」到底值不值？结论：${v}。`,
+          "17": `别再盲从主流做法了，其实对${a}来说，${p}才是告别${pn}的最优解。`,
+          "18": `你是不是也经常遇到「${pn}」？分享一个亲测稳妥的解法：${p}。`,
+          "19": `实测对比：用「${p}」告别${pn}，直接做到${v}。`,
+          "20": `${tone.prefix}很多同行不愿明说，避开「${pn}」的关键其实在于${p}。`
+        };
+        return map[lawId] || `${tone.prefix}用「${p}」解决「${pn}」，${v}。`;
+      }
+
+      const defaultState = {
         step: 0,
         indId: "travel",
         indSearch: "",
@@ -743,13 +863,66 @@
         toneId: "friend",
         outMode: "draft",
         cat: "all",
-        laws: new Set(["05", "03", "08"])
+        product: INDUSTRIES[1].product,
+        audience: INDUSTRIES[1].audience,
+        pain: INDUSTRIES[1].pain,
+        value: INDUSTRIES[1].value,
+        laws: ["05", "03", "08"]
       };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState, laws: new Set(defaultState.laws) };
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            laws: new Set(Array.isArray(parsed.laws) ? parsed.laws : defaultState.laws)
+          };
+        } catch {
+          return { ...defaultState, laws: new Set(defaultState.laws) };
+        }
+      }
+
+      const state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              ...state,
+              laws: Array.from(state.laws)
+            })
+          );
+        } catch {}
+      }
 
       const inProduct = document.getElementById("inProduct");
       const inAudience = document.getElementById("inAudience");
       const inPain = document.getElementById("inPain");
       const inValue = document.getElementById("inValue");
+
+      function syncInputsFromState() {
+        inProduct.value = state.product || "";
+        inAudience.value = state.audience || "";
+        inPain.value = state.pain || "";
+        inValue.value = state.value || "";
+        updateFillStatus();
+      }
+
+      function updateFillStatus() {
+        const filled = [state.product, state.audience, state.pain, state.value].filter((v) => (v || "").trim().length > 0).length;
+        const el = document.getElementById("fillStatus");
+        if (filled === 4) {
+          el.textContent = "✅ 4/4 已填完，可出稿";
+          el.classList.remove("warn");
+        } else {
+          el.textContent = `⚠️ 还差 ${4 - filled} 项（已填 ${filled}/4）`;
+          el.classList.add("warn");
+        }
+      }
 
       function goStep(idx) {
         state.step = idx;
@@ -757,31 +930,30 @@
         document.getElementById("stepperThumb").style.transform = `translateX(${idx * 100}%)`;
         document.querySelectorAll(".step-tab").forEach((t, i) => t.classList.toggle("active", i === idx));
         document.querySelectorAll(".step-pane").forEach((p, i) => p.classList.toggle("active", i === idx));
+        saveState();
       }
 
       function applyIndustry(ind) {
         state.indId = ind.id;
-        if (ind.id !== "custom") {
-          inProduct.value = ind.product;
-          inAudience.value = ind.audience;
-          inPain.value = ind.pain;
-          inValue.value = ind.value;
-        } else {
-          inProduct.value = inAudience.value = inPain.value = inValue.value = "";
-        }
+        state.product = ind.product;
+        state.audience = ind.audience;
+        state.pain = ind.pain;
+        state.value = ind.value;
+        syncInputsFromState();
         document.getElementById("islandInd").textContent = ind.name;
         renderIndustries();
         renderConsole();
+        saveState();
       }
 
       function renderIndustries() {
-        const q = state.indSearch.trim().toLowerCase();
+        const q = (state.indSearch || "").trim().toLowerCase();
         const filtered = INDUSTRIES.filter((i) => !q || `${i.name} ${i.meta} ${i.product}`.toLowerCase().includes(q));
         document.getElementById("indGrid").innerHTML = filtered.map(
           (i) => `
           <button class="ind-card ${state.indId === i.id ? "active" : ""}" data-ind="${i.id}" type="button">
             <div class="ind-ico">${i.ico}</div>
-            <div>
+            <div style="min-width:0;">
               <div class="ind-name">${i.name}</div>
               <div class="ind-meta">${i.meta}</div>
             </div>
@@ -800,96 +972,125 @@
         document.getElementById("goalChips").innerHTML = GOALS.map(
           (g) => `<button class="tactile-chip goal ${state.goalId === g.id ? "active" : ""}" data-goal="${g.id}" type="button">${g.label}</button>`
         ).join("");
+        const activeGoal = GOALS.find((g) => g.id === state.goalId) || GOALS[0];
+        document.getElementById("whyGoalBox").innerHTML = `<strong>为什么推荐这 3 条法则？</strong>${activeGoal.why}`;
         document.getElementById("toneChips").innerHTML = TONES.map(
           (t) => `<button class="tactile-chip tone ${state.toneId === t.id ? "active" : ""}" data-tone="${t.id}" type="button">${t.label}</button>`
         ).join("");
       }
 
-      // Local Instant Copy Draft Generator (Zero API needed for beginners!)
       function buildInstantDraft() {
-        const ind = INDUSTRIES.find((i) => i.id === state.indId);
-        const plat = PLATFORMS.find((p) => p.id === state.platId);
-        const goal = GOALS.find((g) => g.id === state.goalId);
-        const tone = TONES.find((t) => t.id === state.toneId);
-        const prod = inProduct.value.trim() || "你的核心产品/服务";
-        const aud = inAudience.value.trim() || "你的目标客户";
-        const pain = inPain.value.trim() || "客户最头疼的踩坑痛点";
-        const val = inValue.value.trim() || "你的核心差异化优势";
+        const ind = INDUSTRIES.find((i) => i.id === state.indId) || INDUSTRIES[0];
+        const plat = PLATFORMS.find((p) => p.id === state.platId) || PLATFORMS[0];
+        const tone = TONES.find((t) => t.id === state.toneId) || TONES[0];
+        const prod = (state.product || "").trim() || "【请填写产品名】";
+        const aud = (state.audience || "").trim() || "【目标人群】";
+        const pain = (state.pain || "").trim() || "【核心痛点】";
+        const val = (state.value || "").trim() || "【核心卖点】";
+
         const picked = LAWS.filter((l) => state.laws.has(l.id));
-        const lawNames = picked.length ? picked.map((l) => `${l.id}${l.name}`).join(" + ") : "05反常识 + 08信息缺口";
+        const activeLaws = picked.length > 0 ? picked : [LAWS[4], LAWS[2], LAWS[7]];
+        const ctx = { prod, aud, pain, val, tone };
 
-        const hook1 = `先等等。如果你也是${aud}，千万别再因为「${pain}」花冤枉钱了——其实换个思路，${val}。`;
-        const hook2 = `本来以为「${prod}」又是智商税，结果亲自试完才发现：以前${pain}，原来只是第一步就选错了。`;
-        const hook3 = `说实话，90% 的${aud}都在踩同一个坑：${pain}。今天直接公开一个省心方案：${val}。`;
+        const hookBlocks = activeLaws
+          .map((l, idx) => `▶ 开头 ${idx + 1}（${l.id} ${l.name}）：\n  ${generateHookForLaw(l.id, ctx)}`)
+          .join("\n\n");
 
-        let platformBlock = "";
-        if (plat.id === "xhs") {
-          platformBlock = `【📕 小红书爆款标题备选】
-1. 别再踩坑了！${prod}实测，直接避开 90% 雷区
-2. 奉劝所有${aud}：${val}
-3. 后悔没早知道！终于告别「${pain}」
+        const leadHook = generateHookForLaw(activeLaws[0].id, ctx);
+        const altHook = activeLaws[1] ? generateHookForLaw(activeLaws[1].id, ctx) : leadHook;
+        const shortProd = clip(prod, 12);
+        const shortPain = clip(pain, 12);
+        const shortVal = clip(val, 16);
 
-【正文首屏框架】
-${hook1}
+        let platDraft = "";
+        switch (plat.id) {
+          case "xhs":
+            platDraft = `【📕 小红书爆款标题（≤20字）】
+1. 别再${shortPain}！实测${shortProd}真香
+2. 奉劝${clip(aud, 8)}：${shortVal}
+3. 后悔没早知道！终于告别${shortPain}
 
-✅ 为什么大多数人会踩坑：${pain}
-✅ 亲测更稳的解决方案：${prod}（${val}）
-✅ 适合人群：${aud}
+【正文结构】
+${leadHook}
 
-👇 想要具体清单/避坑攻略的，评论区扣「1」我发你！
-#${ind.name.replace(/\s*\/\s*/g, " #")} #避坑指南 #干货分享`;
-        } else if (plat.id === "dy" || plat.id === "sph") {
-          platformBlock = `【🎬 ${plat.name} · 口播分镜草稿】
-[0-3s 停滑钩子] ${hook1}
-[4-15s 痛点共鸣] 说实话，很多${aud}都遇到过：${pain}，费钱又受累。
-[16-40s 核心反转] 但换了「${prod}」后完全不一样：${val}。
-[41-50s 结尾互动] 觉得这条干货有用的，先点收藏防走丢，评论区扣「攻略」直接拿完整方案！`;
-        } else if (plat.id === "yt" || plat.id === "bili") {
-          platformBlock = `【▶️ ${plat.name} · 策划包装】
-- 高 CTR 标题：我彻底测试了「${prod}」：${aud}如何告别${pain}？
-- 封面 4 字大字：【别再踩坑】 / 【实测真香】
-- 前 15 秒留人 Hook：${hook2} 今天这期视频不讲废话，直接给你看真实对比和落地方案：${val}。`;
-        } else if (plat.id === "x") {
-          platformBlock = `【𝕏 X / Twitter 首推（Thread 1/5）】
-${hook3}
+✅ 踩坑痛点：${pain}
+✅ 实测方案：${prod}（${val}）
+✅ 适合谁看：${aud}
 
-核心就一点：
-与其继续忍受「${pain}」，不如直接用「${prod}」——${val}。
+👇 想要具体避坑清单的，评论区扣「1」我发你！
+#${ind.name.replace(/\s*\/\s*/g, " #")} #避坑指南 #实测干货`;
+            break;
+          case "dy":
+          case "sph":
+            platDraft = `【🎬 ${plat.name} · 口播脚本】
+[0-3s 停滑钩子] ${leadHook}
+[4-15s 痛点共鸣] 很多${clip(aud, 10)}都踩过这坑：${pain}，费钱又糟心。
+[16-38s 核心反转] 但换了「${prod}」完全不一样：${val}。
+[39-48s 结尾互动] ${plat.id === "sph" ? "觉得实用顺手转发给身边需要的朋友，评论区扣「攻略」领详细方案！" : "点个收藏防走丢，评论区扣「1」直接发你避坑清单！"}`;
+            break;
+          case "x":
+            platDraft = `【𝕏 X / Twitter 首推（Thread 1/5）】
+${leadHook}
 
-下面把完整拆解和避坑清单发出来 🧵👇`;
-        } else {
-          platformBlock = `【${plat.name} · 即用成稿】
-- 强吸引主标题：告别「${pain}」！专为${aud}打造的${prod}
-- 开场钩子：${hook1}
-- 核心价值主张：${val}
-- 行动召唤（CTA）：现在留言或私信「了解」，获取一对一专属方案与避坑清单。`;
+核心差距其实就 1 点：
+告别「${shortPain}」，直接用「${shortProd}」→ ${shortVal}。
+
+下面把实测对比和避坑步骤拆出来 🧵👇`;
+            break;
+          case "yt":
+            platDraft = `【▶️ YouTube 包装方案】
+• 高 CTR 标题：我实测了「${shortProd}」：${clip(aud, 10)}如何彻底告别${shortPain}？
+• 封面 4 字大字：【别再踩坑】 / 【差距离谱】
+• 前 15 秒 Hook：${altHook} 今天不废话，直接看真实对比：${val}。`;
+            break;
+          case "bili":
+            platDraft = `【🅱️ B 站中长视频策划】
+• 硬核标题：【实测】别再${shortPain}了！${shortProd}深度拆解：${shortVal}
+• 开场亮结果：${leadHook}
+• 弹幕互动点：在弹幕里扣「1」告诉我你有没有踩过「${shortPain}」的坑！`;
+            break;
+          case "gzh":
+            platDraft = `【📰 微信公众号文章框架】
+• 标题备选：《为什么 90% 的${clip(aud, 8)}都在${shortPain}？我实测了${shortProd}》
+• 开头切入：${leadHook}
+• 核心论点：${pain} → 破局方案：${prod}（${val}）
+• 结尾引导：点个「赞」和「在看」，后台回复关键词领完整清单。`;
+            break;
+          case "wx":
+            platDraft = `【💬 朋友圈 / 私域短文案】
+${leadHook}
+之前身边好几个${clip(aud, 8)}吐槽「${pain}」，最近试了「${prod}」，确实做到${val}。
+有同样困扰的朋友直接私信我，把实测细节发你参考～`;
+            break;
+          case "pdp":
+            platDraft = `【🛒 电商详情页首屏文案】
+• 主标题（≤16字）：告别${shortPain}，选${shortProd}
+• 副标题：专为${clip(aud, 12)}打造 · ${shortVal}
+• 首屏痛点对比：传统方案「${pain}」 VS 我们「${val}」`;
+            break;
+          default:
+            platDraft = `【🎙️ 直播 / 播客前 10 秒留人话术】
+“刚进来的${clip(aud, 8)}先别划走！${leadHook} 有遇到过「${shortPain}」的公屏扣个 1，今天直接给你拆解：${val}！”`;
         }
 
-        return `========================================
-✨ HookCraft 一键直出文案初稿（可直接修改发布）
-========================================
-📌 行业：${ind.name} ｜ 渠道：${plat.name} ｜ 语气：${tone.label}
-🧠 已装配法则：${lawNames}
+        return `📌 ${ind.name} ｜ ${plat.name} ｜ ${tone.label}
+🧠 已挂载 ${activeLaws.length} 条法则实时生成（改法则/语气立即刷新）
 
 【一、一句话产品定位】
-专为「${aud}」打造的「${prod}」——帮他们彻底告别「${pain}」，实现「${val}」。
+专为「${aud}」打造的「${prod}」——告别「${pain}」，做到「${val}」。
 
-【二、3 个即用爆款开头（不同心理学切入）】
-▶ 版本 A（打断+反常识）：${hook1}
-▶ 版本 B（预测误差反转）：${hook2}
-▶ 版本 C（真相+数字痛点）：${hook3}
+【二、按当前已选法则实时生成的开头】
+${hookBlocks}
 
-【三、${plat.name}专属排版成稿】
-${platformBlock}
-
-💡 提示：切换到上方「⚡ AI 深度指令」复制给 DeepSeek/ChatGPT，可基于这份框架再深度扩写 5 个更细腻的版本！`;
+【三、${plat.name}专属成稿框架】
+${platDraft}`;
       }
 
       function buildPrompt() {
-        const ind = INDUSTRIES.find((i) => i.id === state.indId);
-        const plat = PLATFORMS.find((p) => p.id === state.platId);
-        const goal = GOALS.find((g) => g.id === state.goalId);
-        const tone = TONES.find((t) => t.id === state.toneId);
+        const ind = INDUSTRIES.find((i) => i.id === state.indId) || INDUSTRIES[0];
+        const plat = PLATFORMS.find((p) => p.id === state.platId) || PLATFORMS[0];
+        const goal = GOALS.find((g) => g.id === state.goalId) || GOALS[0];
+        const tone = TONES.find((t) => t.id === state.toneId) || TONES[0];
         const picked = LAWS.filter((l) => state.laws.has(l.id));
         const lawLines = picked.length
           ? picked.map((l) => `- ${l.id} ${l.name}：${l.desc}`).join("\n")
@@ -899,13 +1100,13 @@ ${platformBlock}
 请基于以下【行业产品定义卡】，为我生成高转化爆款内容：
 
 【行业赛道】${ind.name}
-【产品/服务】${inProduct.value.trim() || "（请填写你的产品）"}
-【目标客户】${inAudience.value.trim() || "（请填写目标人群）"}
-【核心痛点】${inPain.value.trim() || "（请填写客户痛点）"}
-【核心卖点】${inValue.value.trim() || "（请填写核心卖点）"}
+【产品/服务】${(state.product || "").trim() || "（请填写产品）"}
+【目标客户】${(state.audience || "").trim() || "（请填写目标客户）"}
+【核心痛点】${(state.pain || "").trim() || "（请填写客户痛点）"}
+【核心卖点】${(state.value || "").trim() || "（请填写核心卖点）"}
 
-【发布平台】${plat.name}（平台规范：${plat.rule}）
-【商业目标】${goal.label}（${goal.desc}）
+【发布平台】${plat.name}（规范：${plat.rule}）
+【商业目标】${goal.label}（${goal.why}）
 【语气人设】${tone.label}（${tone.style}）
 
 【已挂载心理学法则】
@@ -914,13 +1115,13 @@ ${lawLines}
 【请按 4 个模块输出】
 1. 一句话产品重构定位（3 秒听懂为什么买你）；
 2. 3 个高转化场景卖点（把功能翻译成痛点收益）；
-3. 5 个严格符合「${plat.name}」规范的爆款开头与正文骨架（标注所用法则、彻底去 AI 味、未提供数字用 [具体数字] 占位）；
+3. 5 个严格符合「${plat.name}」字数规范的爆款开头与正文骨架（标注所用法则、彻底去 AI 味、未提供数字用 [具体数字] 占位）；
 4. 1 个高互动结尾 CTA（评论区钩子 / 引导收藏转发或留资）。`;
       }
 
       function renderConsole() {
         const picked = LAWS.filter((l) => state.laws.has(l.id));
-        document.getElementById("islandCount").textContent = `${picked.length} 条法则`;
+        document.getElementById("islandCount").textContent = `${picked.length} 法则`;
         document.getElementById("slotTray").innerHTML = picked.length
           ? picked.map((l) => `<span class="slot-pill" data-rem="${l.id}">${l.id} ${l.name} ×</span>`).join("")
           : `<span style="font-size:12px;color:#76798c;">点击下方卡片挂载法则，或点「🎲 摇 3 条法则」</span>`;
@@ -929,7 +1130,7 @@ ${lawLines}
         document.querySelectorAll(".out-tab").forEach((t) => t.classList.toggle("active", t.dataset.mode === state.outMode));
         document.getElementById("codeBox").textContent = isDraft ? buildInstantDraft() : buildPrompt();
         document.getElementById("copyMainBtn").textContent = isDraft ? "📋 复制当前直出文案" : "⚡ 复制 AI 深度指令";
-        document.getElementById("islandCopy").textContent = isDraft ? "📋 复制文案" : "⚡ 复制指令";
+        document.getElementById("islandCopy").textContent = isDraft ? "📋 复制" : "⚡ 复制";
       }
 
       function renderDeck() {
@@ -953,7 +1154,7 @@ ${lawLines}
         let ticks = 0;
         const timer = setInterval(() => {
           ticks++;
-          playTick(380 + ticks * 55, 0.025, "triangle");
+          playTick(380 + ticks * 55, 0.024, "triangle");
           state.laws.clear();
           ["interrupt", "curiosity", "action"].forEach((c) => {
             const pool = LAWS.filter((l) => l.cat === c);
@@ -963,10 +1164,11 @@ ${lawLines}
           renderConsole();
           if (ticks >= 6) {
             clearInterval(timer);
-            playTick(880, 0.07, "sine");
+            playTick(880, 0.06, "sine");
+            saveState();
             if (ev && ev.clientX) burst(ev.clientX, ev.clientY);
           }
-        }, 68);
+        }, 65);
       }
 
       async function doCopy(btnEl, ev) {
@@ -981,7 +1183,7 @@ ${lawLines}
           document.execCommand("copy");
           document.body.removeChild(ta);
         }
-        playTick(760, 0.08, "sine");
+        playTick(760, 0.07, "sine");
         if (ev && ev.clientX) burst(ev.clientX, ev.clientY);
         const orig = btnEl.textContent;
         btnEl.textContent = "✓ 已复制成功！";
@@ -989,19 +1191,19 @@ ${lawLines}
         setTimeout(() => {
           btnEl.textContent = orig;
           btnEl.classList.remove("copied");
-        }, 1700);
+        }, 1600);
       }
 
       function exportMarkdown(ev) {
-        const ind = INDUSTRIES.find((i) => i.id === state.indId);
-        const plat = PLATFORMS.find((p) => p.id === state.platId);
+        const ind = INDUSTRIES.find((i) => i.id === state.indId) || INDUSTRIES[0];
+        const plat = PLATFORMS.find((p) => p.id === state.platId) || PLATFORMS[0];
         const md = `# HookCraft 爆款孵化交付包 · ${ind.name}（${plat.name}）
 
 > 由 HookCraft Studio 自动导出 · https://zhanglitai007-lang.github.io/hookcraft-skill/
 
 ---
 
-## 一、一键直出文案初稿
+## 一、按所选法则实时直出文案初稿
 
 \`\`\`markdown
 ${buildInstantDraft()}
@@ -1009,7 +1211,7 @@ ${buildInstantDraft()}
 
 ---
 
-## 二、专属 AI 深度润色指令（可直接发给 DeepSeek / ChatGPT / Gemini）
+## 二、专属 AI 深度润色指令（可直接发给 DeepSeek / 豆包 / ChatGPT / Gemini）
 
 \`\`\`text
 ${buildPrompt()}
@@ -1024,13 +1226,14 @@ ${buildPrompt()}
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        playTick(820, 0.08, "sine");
+        playTick(820, 0.07, "sine");
         if (ev && ev.clientX) burst(ev.clientX, ev.clientY);
       }
 
-      // 3D Tilt + Spotlight
+      // 3D Tilt + Spotlight (Desktop hover only)
       const deckGrid = document.getElementById("deckGrid");
       deckGrid.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 768) return;
         const card = e.target.closest(".law-card");
         if (!card) return;
         const rect = card.getBoundingClientRect();
@@ -1052,6 +1255,7 @@ ${buildPrompt()}
         else { state.laws.add(id); playTick(680, 0.04); }
         renderDeck();
         renderConsole();
+        saveState();
       });
 
       // Events
@@ -1067,6 +1271,10 @@ ${buildPrompt()}
         playTick(620, 0.04);
         applyIndustry(INDUSTRIES.find((i) => i.id === c.dataset.ind));
       });
+      document.getElementById("resetSampleBtn").addEventListener("click", () => {
+        const ind = INDUSTRIES.find((i) => i.id === state.indId) || INDUSTRIES[0];
+        applyIndustry(ind);
+      });
       document.getElementById("platGrid").addEventListener("click", (e) => {
         const c = e.target.closest("[data-plat]");
         if (!c) return;
@@ -1074,6 +1282,7 @@ ${buildPrompt()}
         state.platId = c.dataset.plat;
         renderPlatformsGoalsTones();
         renderConsole();
+        saveState();
       });
       document.getElementById("goalChips").addEventListener("click", (e) => {
         const b = e.target.closest("[data-goal]");
@@ -1084,6 +1293,7 @@ ${buildPrompt()}
         renderPlatformsGoalsTones();
         renderDeck();
         renderConsole();
+        saveState();
       });
       document.getElementById("toneChips").addEventListener("click", (e) => {
         const b = e.target.closest("[data-tone]");
@@ -1092,6 +1302,7 @@ ${buildPrompt()}
         state.toneId = b.dataset.tone;
         renderPlatformsGoalsTones();
         renderConsole();
+        saveState();
       });
       document.getElementById("outSwitch").addEventListener("click", (e) => {
         const t = e.target.closest(".out-tab");
@@ -1099,8 +1310,20 @@ ${buildPrompt()}
         playTick(600, 0.035);
         state.outMode = t.dataset.mode;
         renderConsole();
+        saveState();
       });
-      [inProduct, inAudience, inPain, inValue].forEach((el) => el.addEventListener("input", renderConsole));
+
+      function onFieldEdit() {
+        state.product = inProduct.value;
+        state.audience = inAudience.value;
+        state.pain = inPain.value;
+        state.value = inValue.value;
+        updateFillStatus();
+        renderConsole();
+        saveState();
+      }
+      [inProduct, inAudience, inPain, inValue].forEach((el) => el.addEventListener("input", onFieldEdit));
+
       document.getElementById("slotTray").addEventListener("click", (e) => {
         const pill = e.target.closest("[data-rem]");
         if (!pill) return;
@@ -1108,6 +1331,7 @@ ${buildPrompt()}
         state.laws.delete(pill.dataset.rem);
         renderDeck();
         renderConsole();
+        saveState();
       });
       document.getElementById("segFilter").addEventListener("click", (e) => {
         const b = e.target.closest(".seg-btn");
@@ -1125,7 +1349,15 @@ ${buildPrompt()}
       document.getElementById("islandCopy").addEventListener("click", (e) => doCopy(document.getElementById("islandCopy"), e));
       document.getElementById("exportBtn").addEventListener("click", exportMarkdown);
       document.getElementById("paneExportBtn").addEventListener("click", exportMarkdown);
-      document.getElementById("islandExport").addEventListener("click", exportMarkdown);
+      document.getElementById("jumpDeckBtn").addEventListener("click", () => document.getElementById("deckSection").scrollIntoView({ behavior: "smooth" }));
+
+      // Collapsible island dock
+      const islandDock = document.getElementById("islandDock");
+      const islandMinBtn = document.getElementById("islandMinBtn");
+      islandMinBtn.addEventListener("click", () => {
+        const isMin = islandDock.classList.toggle("minimized");
+        islandMinBtn.textContent = isMin ? "🪝" : "✕";
+      });
 
       const themeBtn = document.getElementById("themeBtn");
       themeBtn.addEventListener("click", () => {
@@ -1146,11 +1378,15 @@ ${buildPrompt()}
       document.getElementById("startUseBtn").addEventListener("click", () => { playTick(740, 0.05); sopModal.classList.remove("open"); });
       sopModal.addEventListener("click", (e) => { if (e.target === sopModal) sopModal.classList.remove("open"); });
 
-      // Init
-      applyIndustry(INDUSTRIES[1]); // Default to 旅游/酒店/门票 to showcase immediately
+      // Init from saved or default state
+      const initInd = INDUSTRIES.find((i) => i.id === state.indId) || INDUSTRIES[1];
+      document.getElementById("islandInd").textContent = initInd.name;
+      syncInputsFromState();
+      renderIndustries();
       renderPlatformsGoalsTones();
       renderDeck();
       renderConsole();
+      goStep(state.step || 0);
     </script>
   </body>
 </html>
