@@ -8,7 +8,16 @@
 [![Agent Skill Standard](https://img.shields.io/badge/Agent%20Skill-Open%20Standard-E5484D.svg)](SKILL.md)
 [![Works With](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20CLI-2563EB.svg)](#快速安装到你的-ai-agent)
 
-[✨ 在线交互式卡片墙](https://zhanglitai007-lang.github.io/hookcraft-skill/) · [English README](README.en.md) · [核心 Skill 文件](SKILL.md) · [零门槛通用 Prompt](prompts/universal-prompt.md) · [实战对比案例](examples/before-after.md)
+[✨ 在线爆款孵化工作台](https://zhanglitai007-lang.github.io/hookcraft-skill/) · [📖 小白上手规范](WORKBENCH_GUIDE.md) · [English README](README.en.md) · [核心 Skill 文件](SKILL.md) · [零门槛通用 Prompt](prompts/universal-prompt.md) · [实战对比案例](examples/before-after.md)
+
+---
+
+## 🚀 在线互动工作台（16 行业 × 10 平台 × 20 条心理学法则）
+
+不想折腾配置？直接打开 **[HookCraft Studio 在线工作台](https://zhanglitai007-lang.github.io/hookcraft-skill/)**（支持手机与电脑）：
+- **16 大高频自媒体行业一键范例**：覆盖 AI 工具、旅游/酒店/门票、美妆个护、房产装修、汽车、法律财税、农特产、宠物母婴、口腔康养、家政维修、实体门店等；
+- **10 大平台专属排版**：小红书、抖音、微信视频号、X/Twitter、YouTube、B站、公众号、朋友圈私域、电商详情页、直播开场；
+- **双模式实时出稿**：切换「✨ 直出文案」（按所选法则与语气实时重写初稿）与「⚡ AI 深度指令」（一键直达 DeepSeek / 豆包 / ChatGPT / Gemini），并支持 **一键导出 `.md` 全案文档**与自动本地保存。
 
 ---
 
